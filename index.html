@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bản đồ địa hình — Học nhanh & Quiz chuẩn</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273449;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --slide-bg: rgba(56, 189, 248, 0.14);
+    --teacher-bg: rgba(251, 191, 36, 0.14);
+    --tip-bg: rgba(52, 211, 153, 0.14);
+    --warn-bg: rgba(248, 113, 113, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand span {
+    font-size: 0.78rem;
+    color: var(--muted);
+    display: block;
+  }
+  nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #0f172a;
+    border-color: var(--accent);
+  }
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    font-size: 0.84rem;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .b-slide { background: var(--slide-bg); color: var(--accent); border: 1px solid rgba(56,189,248,0.3); }
+  .b-teacher { background: var(--teacher-bg); color: var(--amber); border: 1px solid rgba(251,191,36,0.3); }
+  .b-tip { background: var(--tip-bg); color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+  .b-warn { background: var(--warn-bg); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .card.priority {
+    border-color: rgba(251, 191, 36, 0.55);
+    box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.15);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .card h2 {
+    font-size: 1.08rem;
+    color: var(--text);
+  }
+  .card h3 {
+    font-size: 0.96rem;
+    color: var(--accent);
+    margin: 12px 0 6px;
+  }
+  ul.clean {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  ul.clean li {
+    font-size: 0.92rem;
+    color: #e2e8f0;
+    padding-left: 14px;
+    position: relative;
+  }
+  ul.clean li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .callout {
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 0.88rem;
+  }
+  .callout.tip { background: var(--tip-bg); border-left: 3px solid var(--green); }
+  .callout.teacher { background: var(--teacher-bg); border-left: 3px solid var(--amber); }
+  .callout.warn { background: var(--warn-bg); border-left: 3px solid var(--red); }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th, td {
+    padding: 9px 11px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--surface-2);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* Active Recall blur cells */
+  .recall-on td.maskable {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+  .recall-on td.maskable:not(.revealed) {
+    color: transparent;
+    background: rgba(56, 189, 248, 0.08);
+    border-radius: 4px;
+  }
+  .recall-on td.maskable:not(.revealed)::after {
+    content: "Bấm xem";
+    color: var(--muted);
+    font-size: 0.75rem;
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .recall-on td.maskable.revealed {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  .btn.primary:hover { opacity: 0.9; color: #0f172a; }
+  .btn.green { background: var(--green); color: #0f172a; border-color: var(--green); }
+
+  .svg-box {
+    background: #0b1222;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin: 12px 0;
+    overflow-x: auto;
+  }
+  .svg-box svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+  }
+  .svg-caption {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* Quiz styles */
+  .quiz-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .quiz-stats {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .quiz-q {
+    font-size: 1.06rem;
+    font-weight: 700;
+    margin: 10px 0 14px;
+  }
+  .options {
+    display: grid;
+    gap: 10px;
+  }
+  .opt-btn {
+    text-align: left;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.93rem;
+    transition: all 0.15s;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.correct {
+    background: rgba(52, 211, 153, 0.16);
+    border-color: var(--green);
+    color: #ecfdf5;
+  }
+  .opt-btn.wrong {
+    background: rgba(248, 113, 113, 0.16);
+    border-color: var(--red);
+    color: #fef2f2;
+  }
+  .opt-letter {
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 22px;
+  }
+  .explain-box {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #0b1222;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    display: none;
+  }
+  .explain-box.show { display: block; }
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--accent-2);
+    color: #fff;
+    border-color: var(--accent-2);
+  }
+
+  /* Drill input */
+  .drill-input {
+    width: 100%;
+    background: #0b1222;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 0.86rem;
+  }
+  .drill-input.ok { border-color: var(--green); background: rgba(52,211,153,0.12); }
+  .drill-input.bad { border-color: var(--red); background: rgba(248,113,113,0.12); }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .shortcut-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .mini-card {
+    background: #0b1222;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.86rem;
+  }
+  .mini-card strong { color: var(--accent); display: block; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8"/>
+        <path d="M6 23L12 11L19 19L26 8" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="12" cy="11" r="2.2" fill="#34d399"/>
+        <circle cx="19" cy="19" r="2.2" fill="#fbbf24"/>
+        <circle cx="26" cy="8" r="2.2" fill="#38bdf8"/>
+      </svg>
+      <div>
+        <h1>Bản đồ địa hình — Trọn bộ Slide 1–27</h1>
+        <span>Đã đối chiếu trực tiếp Ban do dia hinh.pptx (Slide 1–27) + lời thầy 04/11</span>
+      </div>
+    </div>
+    <nav>
+      <button class="tab-btn active" onclick="switchTab('learn')">1. Học nhanh + Hình</button>
+      <button class="tab-btn" onclick="switchTab('tables')">2. Bảng số & Che ô</button>
+      <button class="tab-btn" onclick="switchTab('quiz')">3. Quiz trắc nghiệm (56 câu)</button>
+      <button class="tab-btn" onclick="switchTab('traps')">4. Bẫy & Chỗ lệch</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="legend-bar">
+    <strong>Phân biệt nguồn:</strong>
+    <span class="badge b-slide">SLIDE (tin cậy cao nhất)</span>
+    <span class="badge b-teacher">LỜI THẦY (ghi âm 04/11)</span>
+    <span class="badge b-tip">MẸO / QUY LUẬT NHỚ</span>
+    <span class="badge b-warn">CHỖ LỆCH / BẪY THI</span>
+  </div>
+
+  <!-- ==================== TAB 1: LEARN ==================== -->
+  <section id="tab-learn" class="panel active">
+
+    <!-- 4 cảnh phim kích thích tưởng tượng -->
+    <div class="card priority">
+      <div class="card-head">
+        <h2>Chế độ não lười: 4 cảnh phim = thuộc khung cả môn (60 giây)</h2>
+        <span class="badge b-tip">Tưởng tượng theo hình, đừng học vẹt</span>
+      </div>
+      <div class="shortcut-grid">
+        <div class="mini-card">
+          <strong>Cảnh 1 — Đóng 2 cái neo cả nước</strong>
+          Đặt nhà lên map cần <b>X,Y</b> và <b>H</b>. Neo X,Y ở <b>Hoàng Quốc Việt (N00 = VN-2000)</b>, neo cũ <b>Pháo Đài Láng (HN-72)</b>, tìm mốc cứ <b>quăng lên Google</b>. Neo H ở biển <b>Hòn Dấu (cụ tổ)</b>, đi ngắm mia dọc đường lớn (I Ông, II Bố) rồi vào ngõ (III, IV Con), tìm mốc cần <b>sơ họa</b>.
+        </div>
+        <div class="mini-card">
+          <strong>Cảnh 2 — Kéo dây điện vs Mạng nhện</strong>
+          <b>Đường chuyền</b> = kéo dây gãy khúc luồn phố (1 tọa độ + 1 phương vị, tối đa <b>15 khúc</b>; GPS cắm từng cặp nhìn thấy nhau). <b>Tam giác / Giải tích</b> = leo đồi giăng chuỗi tam giác (1 cạnh gốc + 3 góc, tối đa <b>10 tam giác</b>, góc ≥ <b>30°/20°</b>). Chỉ <b>Cấp 0</b> &amp; <b>Cấp 1,2</b> dùng chữ "Cấp".
+        </div>
+        <div class="mini-card">
+          <strong>Cảnh 3 — Zoom Google Maps</strong>
+          Zoom sát phố/xã (<b>2k, 5k</b>) → <b>UBND tỉnh</b> lo. Zoom xa phủ kín cả nước (<b>≤ 10k</b>) → <b>Bộ TN&amp;MT</b> lo. 3 nấc zoom cứ nhân 10: <b>2k–5k–10k</b> → <b>25k–50k–100k</b> → <b>250k–500k–1M</b>.
+        </div>
+        <div class="mini-card">
+          <strong>Cảnh 4 — Ngoài nắng vs Phòng lạnh</strong>
+          <b>43</b> ngoài trời (nắng nóng, số to) — <b>42</b> trong nhà (mát, số nhỏ). <b>26</b> địa chính (2024) — <b>68</b> địa hình (2015). <b>04</b> tọa độ — <b>11</b> độ cao — <b>83/2000</b> trùng <b>VN-2000</b>.
+        </div>
+      </div>
+    </div>
+
+    <!-- Bức tranh lớn -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Bức tranh lớn: Vì sao có đống lưới này?</h2>
+        <span class="badge b-tip">Nắm khung trước khi nhớ số</span>
+      </div>
+      <p style="font-size:0.93rem;color:#cbd5e1;">
+        Muốn vẽ bản đồ địa hình cần <strong>Tọa độ (X, Y)</strong> và <strong>Độ cao (H)</strong> → bắt buộc phải có <strong>hệ mốc</strong> đi từ to xuống nhỏ. <strong>Mốc quốc gia thì mua</strong> (có sẵn của Nhà nước), <strong>mốc công trình / khu vực thì tự làm</strong> (phát triển từ mốc quốc gia xuống).
+      </p>
+      <div class="svg-box">
+        <svg viewBox="0 0 860 190" width="860" height="190">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+          </defs>
+          <!-- Box 1 -->
+          <rect x="15" y="25" width="240" height="135" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="135" y="50" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">1. KHUNG QUỐC GIA (MUA)</text>
+          <text x="135" y="75" text-anchor="middle" fill="#e2e8f0" font-size="12">Tọa độ: Cấp 0 → Hạng I, II, III</text>
+          <text x="135" y="95" text-anchor="middle" fill="#94a3b8" font-size="11">(GNSS • Gốc VN-2000: N00)</text>
+          <line x1="35" y1="108" x2="235" y2="108" stroke="#334155"/>
+          <text x="135" y="128" text-anchor="middle" fill="#e2e8f0" font-size="12">Độ cao: Hạng I, II → III, IV</text>
+          <text x="135" y="146" text-anchor="middle" fill="#94a3b8" font-size="11">(Đo cao hình học • Gốc Hòn Dấu)</text>
+
+          <line x1="255" y1="92" x2="305" y2="92" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Box 2 -->
+          <rect x="310" y="25" width="250" height="135" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.8"/>
+          <text x="435" y="50" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">2. KHỐNG CHẾ KHU VỰC (TỰ LÀM)</text>
+          <text x="435" y="76" text-anchor="middle" fill="#e2e8f0" font-size="12">Đường chuyền: Hạng IV, Cấp 1, Cấp 2</text>
+          <text x="435" y="96" text-anchor="middle" fill="#94a3b8" font-size="11">(Đường gãy khúc • Cạnh tối đa 15)</text>
+          <line x1="330" y1="108" x2="540" y2="108" stroke="#334155"/>
+          <text x="435" y="128" text-anchor="middle" fill="#e2e8f0" font-size="12">Tam giác hạng IV • Giải tích Cấp 1, 2</text>
+          <text x="435" y="146" text-anchor="middle" fill="#94a3b8" font-size="11">(Chuỗi tối đa 10 tam giác)</text>
+
+          <line x1="560" y1="92" x2="610" y2="92" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Box 3 -->
+          <rect x="615" y="25" width="230" height="135" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.8"/>
+          <text x="730" y="50" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">3. LƯỚI ĐO VẼ → BẢN ĐỒ</text>
+          <text x="730" y="76" text-anchor="middle" fill="#e2e8f0" font-size="12">Đo vẽ Cấp 1, Cấp 2</text>
+          <text x="730" y="96" text-anchor="middle" fill="#94a3b8" font-size="11">(Làm dày điểm đo chi tiết, hay dùng 1:500)</text>
+          <line x1="635" y1="108" x2="825" y2="108" stroke="#334155"/>
+          <text x="730" y="128" text-anchor="middle" fill="#e2e8f0" font-size="12">Sản phẩm: Bản đồ địa hình /</text>
+          <text x="730" y="146" text-anchor="middle" fill="#94a3b8" font-size="11">Bản đồ hiện trạng (7 nhóm lớp)</text>
+        </svg>
+        <div class="svg-caption">Quy luật vàng: Cấp càng cao → cạnh càng dài, sai số cho phép càng nhỏ (trong cùng 1 loại lưới).</div>
+      </div>
+    </div>
+
+    <!-- 3.1 & 3.2 -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2>3.1 Bản đồ & CSDL nền (Slide 1–9)</h2>
+          <span class="badge b-slide">SLIDE</span>
+        </div>
+        <ul class="clean">
+          <li><strong>Phân loại:</strong> Địa lý chung &amp; Chuyên đề. Trong địa lý chung: <strong>Bản đồ địa hình</strong> (từ 1:1.000.000 trở lên, chi tiết hơn) và <strong>Bản đồ khái quát</strong> (nhỏ hơn).</li>
+          <li><strong>Luật 2018:</strong> Thể hiện <em>địa hình, địa vật, địa danh</em> theo hệ tọa độ, hệ độ cao, ở tỷ lệ xác định.</li>
+          <li><strong>7 nhóm lớp:</strong> cơ sở toán học, địa hình, thủy văn, dân cư, giao thông, biên giới địa giới, phủ thực vật.</li>
+          <li><strong>CSDL:</strong> Dữ liệu nền địa lý làm cơ sở xây dựng dữ liệu khác. CSDL địa lý là tập hợp có tổ chức. CSDL nền nằm trong <strong>GDB</strong>, chia theo <strong>Feature Dataset</strong>.</li>
+          <li><strong>Phạm vi phủ:</strong> 2.000 &amp; 5.000 (đô thị, khu chức năng đặc thù, khu cần quy hoạch phân khu và nông thôn). 10.000 trở xuống phủ kín đất liền. Đảo, cửa sông, cảng biển dùng tỷ lệ lớn. Đáy biển trung bình phủ nội thủy, lãnh hải; nhỏ phủ vùng biển.</li>
+        </ul>
+        <div class="svg-box">
+          <svg viewBox="0 0 460 120" width="460" height="120">
+            <rect x="8" y="10" width="140" height="58" rx="8" fill="#1e293b" stroke="#34d399"/>
+            <text x="78" y="30" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">TỶ LỆ LỚN</text>
+            <text x="78" y="48" text-anchor="middle" fill="#f1f5f9" font-size="11">2k • 5k • 10k</text>
+            <text x="78" y="62" text-anchor="middle" fill="#94a3b8" font-size="9.5">Đảo, cửa sông, cảng</text>
+
+            <rect x="160" y="10" width="140" height="58" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="230" y="30" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">TRUNG BÌNH (×10)</text>
+            <text x="230" y="48" text-anchor="middle" fill="#f1f5f9" font-size="11">25k • 50k • 100k</text>
+            <text x="230" y="62" text-anchor="middle" fill="#94a3b8" font-size="9.5">Đáy biển nội thủy, lãnh hải</text>
+
+            <rect x="312" y="10" width="140" height="58" rx="8" fill="#1e293b" stroke="#818cf8"/>
+            <text x="382" y="30" text-anchor="middle" fill="#818cf8" font-size="11" font-weight="700">TỶ LỆ NHỎ (×10)</text>
+            <text x="382" y="48" text-anchor="middle" fill="#f1f5f9" font-size="11">250k • 500k • 1M</text>
+            <text x="382" y="62" text-anchor="middle" fill="#94a3b8" font-size="9.5">Đáy biển vùng biển</text>
+
+            <!-- Authority bar -->
+            <rect x="8" y="80" width="102" height="30" rx="6" fill="rgba(251,191,36,0.16)" stroke="#fbbf24"/>
+            <text x="59" y="99" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700">UBND tỉnh: 2k, 5k</text>
+            <rect x="118" y="80" width="334" height="30" rx="6" fill="rgba(56,189,248,0.16)" stroke="#38bdf8"/>
+            <text x="285" y="99" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">Bộ TN&amp;MT: 10.000 trở xuống (phủ kín đất liền)</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>3.2 Bản đồ hiện trạng (Slide 10–11)</h2>
+          <span class="badge b-slide">SLIDE</span>
+        </div>
+        <ul class="clean">
+          <li><strong>Thành phần:</strong> Địa chính <strong>+</strong> yếu tố địa hình.</li>
+          <li><strong>Mục đích:</strong> Phục vụ quy hoạch, quản lý đất đai, dự án (chấp thuận chủ trương đầu tư).</li>
+          <li><strong>Cơ sở pháp lý:</strong> Địa chính theo <strong>TT 26/2024</strong>; Địa hình theo <strong>Điều 30 TT 68/2015</strong>.</li>
+        </ul>
+        <div class="callout teacher">
+          <span class="badge b-teacher">LỜI THẦY</span> Gộp chung vào <strong>một file</strong>; thửa đất trên bản đồ hiện trạng <strong>không phải</strong> thửa đất trên bản đồ địa chính.
+        </div>
+        <div class="callout tip">
+          <span class="badge b-tip">KEY NHỚ</span> Thấy "Địa chính" → <strong>TT 26</strong>. Thấy "Địa hình" → <strong>TT 68</strong>.
+        </div>
+
+        <h3 style="margin-top:16px;">3.7 Lưới đo vẽ (Slide 27)</h3>
+        <ul class="clean">
+          <li>Làm dày điểm để đo chi tiết <span class="badge b-teacher">Thầy: hay dùng cho 1:500</span>.</li>
+          <li><strong>Cấp 1 / Cấp 2:</strong> vị trí điểm <strong>5 / 7 cm</strong>; cạnh <strong>1/25.000</strong> và <strong>1/10.000</strong>; khép <strong>1/10.000</strong> và <strong>1/5.000</strong>.</li>
+        </ul>
+        <div class="callout teacher">
+          <span class="badge b-teacher">LỜI THẦY</span> Cạnh liền kề <strong>không chênh quá 2 lần</strong>; đường chuyền <strong>không cắt chéo</strong>.
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.3 & 3.4 Quốc gia -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2>3.3 Lưới tọa độ quốc gia (Slide 12–14)</h2>
+          <span class="badge b-slide">SLIDE</span>
+        </div>
+        <ul class="clean">
+          <li><strong>Các cấp:</strong> <strong>Cấp 0</strong>, <strong>Hạng I, II, III</strong> (không có Hạng 0). Chủ yếu dùng <strong>GNSS</strong>.</li>
+          <li><strong>Hạng I:</strong> có sẵn, không xây lại.</li>
+          <li><strong>Hạng III:</strong> cơ sở phát triển lưới đo vẽ. Địa chính cơ sở tương ứng hạng III.</li>
+          <li><strong>Gốc VN-2000:</strong> N00, đường Hoàng Quốc Việt. <strong>Gốc HN-72:</strong> Pháo Đài Láng.</li>
+          <li><strong>Máy đo:</strong> Cấp 0, hạng II đo máy <strong>2 tần</strong>; hạng III dùng <strong>1 hoặc 2 tần</strong>.</li>
+          <li>Sau 2000 tọa độ đo lại bằng GPS, <strong>độ cao không đổi</strong>.</li>
+          <li>Tìm điểm tọa độ: đưa lên Google. Tìm điểm độ cao: <strong>cần sơ họa</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>3.4 Lưới độ cao quốc gia (Slide 15–18)</h2>
+          <span class="badge b-slide">SLIDE</span>
+        </div>
+        <ul class="clean">
+          <li><strong>Phương pháp:</strong> Đo cao hình học. <strong>Gốc Hòn Dấu</strong>. Hệ độ cao chuẩn.</li>
+          <li><strong>Cấp hạng:</strong> Hạng I đến IV. <strong>I, II</strong> làm khung; <strong>III, IV</strong> phục vụ trực tiếp.</li>
+          <li><strong>Tuyến đi:</strong> Hạng 1, 2 dọc đường giao thông chính (khó thì đường đất ổn định, bờ sông lớn). Hạng 3, 4 phát triển từ hạng 1, 2; quá khó thì <strong>đường treo</strong>.</li>
+        </ul>
+        <div class="svg-box">
+          <svg viewBox="0 0 440 115" width="440" height="115">
+            <rect x="8" y="25" width="90" height="58" rx="8" fill="#1e293b" stroke="#fbbf24"/>
+            <text x="53" y="47" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">Hòn Dấu</text>
+            <text x="53" y="65" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Cụ tổ (Gốc)</text>
+
+            <line x1="98" y1="54" x2="122" y2="54" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="122" y="25" width="84" height="58" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="164" y="47" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">Hạng I</text>
+            <text x="164" y="65" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Ông (Khung)</text>
+
+            <line x1="206" y1="54" x2="230" y2="54" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="230" y="25" width="84" height="58" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="272" y="47" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">Hạng II</text>
+            <text x="272" y="65" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Bố (Khung)</text>
+
+            <line x1="314" y1="54" x2="338" y2="54" stroke="#34d399" stroke-width="1.8"/>
+            <rect x="338" y="25" width="94" height="58" rx="8" fill="#1e293b" stroke="#34d399"/>
+            <text x="385" y="47" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">Hạng III, IV</text>
+            <text x="385" y="65" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Con (Trực tiếp)</text>
+            <text x="220" y="104" text-anchor="middle" fill="#94a3b8" font-size="10.5">Ví của thầy: Hòn Dấu là cụ tổ, I là ông, II là bố, III là con</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.5 & 3.6 Trọng tâm nhất -->
+    <div class="card priority">
+      <div class="card-head">
+        <h2>3.5 Đường chuyền &amp; 3.6 Tam giác – Giải tích (TRỌNG TÂM THẦY DẶN)</h2>
+        <span class="badge b-teacher">THẦY NHẤN MẠNH: THÔNG SỐ ĐƯỜNG CHUYỀN + TÊN LƯỚI</span>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3>3.5 Đường chuyền (Slide 19–22)</h3>
+          <ul class="clean">
+            <li>Là <strong>đường gãy khúc</strong> (đường sườn, đa giác). Đo <strong>góc ngoặt và cạnh</strong>; cần <strong>1 phương vị và 1 tọa độ</strong>.</li>
+            <li><strong>Ứng dụng hình dạng:</strong> Phù hợp khu kéo dài (nối hai đầu cấp cao). Khép kín: khu nhỏ. Lưới đường chuyền (có điểm nút): khu rộng.</li>
+            <li><strong>GPS:</strong> bố trí từng <strong>cặp điểm thông hướng</strong>.</li>
+          </ul>
+          <div class="svg-box">
+            <svg viewBox="0 0 440 165" width="440" height="165">
+              <!-- Tuyến nối 2 điểm cấp cao -->
+              <text x="12" y="18" fill="#38bdf8" font-size="11" font-weight="700">Đường chuyền nối 2 điểm cấp cao (khu kéo dài)</text>
+              <polygon points="30,62 22,76 38,76" fill="#fbbf24"/>
+              <text x="30" y="92" text-anchor="middle" fill="#fbbf24" font-size="9.5">Cấp cao A</text>
+              <polyline points="30,71 100,45 170,72 245,48 315,71" fill="none" stroke="#38bdf8" stroke-width="2"/>
+              <circle cx="100" cy="45" r="4" fill="#34d399"/>
+              <circle cx="170" cy="72" r="4" fill="#34d399"/>
+              <circle cx="245" cy="48" r="4" fill="#34d399"/>
+              <polygon points="315,62 307,76 323,76" fill="#fbbf24"/>
+              <text x="315" y="92" text-anchor="middle" fill="#fbbf24" font-size="9.5">Cấp cao B</text>
+              <text x="172" y="34" text-anchor="middle" fill="#94a3b8" font-size="9.5">Đo góc ngoặt + cạnh • Tối đa 15 cạnh</text>
+              <text x="172" y="92" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Chiều dài: 10 / 5 / 3 km</text>
+
+              <!-- Vòng khép -->
+              <text x="12" y="118" fill="#34d399" font-size="11" font-weight="700">Vòng khép (khu nhỏ): 30 / 15 / 9 km (đúng ×3 tuyến nối)</text>
+              <polygon points="45,134 95,126 135,148 75,156" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="1.8"/>
+              <polygon points="45,127 39,138 51,138" fill="#fbbf24"/>
+              <text x="275" y="143" text-anchor="middle" fill="#cbd5e1" font-size="10">GPS: từng cặp điểm thông hướng (A1↔A2)</text>
+              <line x1="200" y1="154" x2="255" y2="154" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <circle cx="200" cy="154" r="3.5" fill="#fbbf24"/>
+              <circle cx="255" cy="154" r="3.5" fill="#fbbf24"/>
+            </svg>
+          </div>
+        </div>
+
+        <div>
+          <h3>3.6 Tam giác &amp; Giải tích (Slide 23–26)</h3>
+          <ul class="clean">
+            <li><strong>Cơ bản:</strong> đo <strong>3 góc và 1 cạnh khởi đầu</strong>. Hai loại: đo góc, đo cạnh.</li>
+            <li><strong>Tên đúng (BẮT BUỘC NHỚ):</strong> <strong>Tam giác hạng IV</strong>, <strong>Giải tích cấp 1</strong>, <strong>Giải tích cấp 2</strong>. <span style="color:var(--red);font-weight:700;">Không có</span> giải tích hạng IV hay tam giác cấp 1, 2.</li>
+            <li><strong>Tam giác nhà nước III / IV:</strong> cạnh <strong>5–8 / 2–5 km</strong>; đo góc <strong>1",5 / 2",0</strong>; cạnh yếu <strong>1:120.000 / 1:70.000</strong>.</li>
+            <li><strong>Giải tích</strong> là lưới khống chế khu vực.</li>
+          </ul>
+          <div class="svg-box">
+            <svg viewBox="0 0 440 165" width="440" height="165">
+              <text x="12" y="18" fill="#818cf8" font-size="11" font-weight="700">Chuỗi tam giác giải tích (tối đa 10 tam giác)</text>
+              <polygon points="30,115 95,45 155,115" fill="rgba(129,140,248,0.12)" stroke="#818cf8" stroke-width="1.8"/>
+              <polygon points="95,45 155,115 220,45" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.8"/>
+              <polygon points="155,115 220,45 285,115" fill="rgba(129,140,248,0.12)" stroke="#818cf8" stroke-width="1.8"/>
+              <!-- Cạnh khởi đầu -->
+              <line x1="30" y1="115" x2="95" y2="45" stroke="#fbbf24" stroke-width="3"/>
+              <text x="48" y="68" fill="#fbbf24" font-size="9.5" font-weight="700">Khởi đầu</text>
+              <text x="48" y="80" fill="#fbbf24" font-size="9">1:50k / 1:20k</text>
+              <!-- Cạnh yếu nhất -->
+              <line x1="220" y1="45" x2="285" y2="115" stroke="#f87171" stroke-width="3"/>
+              <text x="275" y="72" fill="#f87171" font-size="9.5" font-weight="700">Cạnh yếu nhất</text>
+              <text x="275" y="84" fill="#f87171" font-size="9">1:20k / 1:10k</text>
+              <!-- Góc nhỏ nhất -->
+              <text x="155" y="138" text-anchor="middle" fill="#cbd5e1" font-size="10">Góc nhỏ nhất: Chuỗi ≥ 30° • Điểm chêm ≥ 20°</text>
+              <text x="155" y="155" text-anchor="middle" fill="#34d399" font-size="10">Luật tên: Cấp 0 + Cấp 1, 2 (ĐC, GT, ĐV) — còn lại là HẠNG</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.8 Hồ sơ & Thông tư -->
+    <div class="card">
+      <div class="card-head">
+        <h2>3.8 Hồ sơ khảo sát &amp; Đồ án (Slide 28–34 — NGOÀI TRANG 27, chỉ tham khảo)</h2>
+        <span class="badge b-warn">NGOÀI PHẠM VI SLIDE 1–27</span>
+      </div>
+      <ul class="clean">
+        <li><strong>Tỷ lệ quy hoạch xã:</strong> <strong>1:5.000</strong> quy hoạch chung toàn xã; <strong>1:2.000</strong> phân khu trung tâm xã.</li>
+        <li><strong>Dự toán cần:</strong> số điểm, km thủy chuẩn, diện tích. Thủy chuẩn đi theo đường giao thông. Dùng <strong>phần mềm F1</strong>. <em>(Cách tính dự toán chưa dạy trong 2 buổi này.)</em></li>
+      </ul>
+      <div class="shortcut-grid">
+        <div class="mini-card">
+          <strong>QĐ 83/2000</strong>
+          Hệ quy chiếu VN-2000 <em>(trùng số 2000)</em>.
+        </div>
+        <div class="mini-card">
+          <strong>QCVN 04:2009 vs QCVN 11:2008</strong>
+          04 = Lưới tọa độ • 11 = Lưới độ cao.
+        </div>
+        <div class="mini-card">
+          <strong>96 TCN 43-90 vs 42-90</strong>
+          43 = Ngoài trời • 42 = Trong nhà <em>(số lớn ra ngoài, số nhỏ ở nhà)</em>.
+        </div>
+        <div class="mini-card">
+          <strong>TT 26/2024 vs TT 68/2015</strong>
+          26 = Địa chính • 68 = Đo trực tiếp địa hình 1:500–1:5.000.
+        </div>
+        <div class="mini-card">
+          <strong>TT 03/2023</strong>
+          Quy chuẩn bản đồ 1:2.000, 1:5.000.
+        </div>
+        <div class="mini-card">
+          <strong>TT 11/2021/TT-BXD &amp; TT 24/2018, 19/2024</strong>
+          11/2021 = Lập dự toán • 24/2018 &amp; 19/2024 = Kiểm tra, nghiệm thu.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: TABLES & ACTIVE RECALL ==================== -->
+  <section id="tab-tables" class="panel">
+    <div class="card priority">
+      <div class="card-head">
+        <h2>Tờ phao tối giản: Chỉ 10 mốc số &amp; tỷ lệ phải nhớ (bỏ công thức sâu)</h2>
+        <span class="badge b-tip">Đủ ăn phần trọng tâm</span>
+      </div>
+      <div class="shortcut-grid">
+        <div class="mini-card"><strong>1. Tỷ lệ bản đồ (×10)</strong>Lớn: <b>2k, 5k, 10k</b> • TB: <b>25k, 50k, 100k</b> • Nhỏ: <b>250k, 500k, 1M</b>.</div>
+        <div class="mini-card"><strong>2. Thẩm quyền &amp; Xã</strong>UBND tỉnh: <b>2k, 5k</b> (xã: 5k toàn xã, 2k trung tâm) • Bộ TN&amp;MT: <b>≤ 10k</b>.</div>
+        <div class="mini-card"><strong>3. Bản đồ địa hình</strong>Từ <b>1:1.000.000</b> trở lên • <b>7 nhóm lớp</b> • Luật <b>2018</b>.</div>
+        <div class="mini-card"><strong>4. Ba điểm gốc</strong>VN-2000: <b>N00</b> (Hoàng Quốc Việt) • HN-72: <b>Pháo Đài Láng</b> • Độ cao: <b>Hòn Dấu</b>.</div>
+        <div class="mini-card"><strong>5. Tên lưới (không nhầm)</strong><b>Cấp 0</b> (không có Hạng 0) • <b>Tam giác hạng IV</b> • <b>Giải tích cấp 1, 2</b>.</div>
+        <div class="mini-card"><strong>6. Cặp 15 vs 10</strong>Đường chuyền tối đa <b>15 cạnh</b> • Chuỗi giải tích tối đa <b>10 tam giác</b>.</div>
+        <div class="mini-card"><strong>7. Góc nhỏ nhất giải tích</strong>Chuỗi <b>≥ 30°</b> • Điểm chêm <b>≥ 20°</b> (cả Cấp 1 &amp; Cấp 2).</div>
+        <div class="mini-card"><strong>8. Cạnh Hạng IV (hay bẫy)</strong>Đường chuyền IV: <b>250 m – 2 km</b> • Tam giác IV: <b>2 – 5 km</b>.</div>
+        <div class="mini-card"><strong>9. Hình học (lời thầy)</strong>Cạnh liền kề chênh <b>≤ 2 lần</b> • Đường chuyền <b>không cắt chéo</b> • ĐC đo vẽ hay dùng <b>1:500</b>.</div>
+        <div class="mini-card"><strong>10. Văn bản cốt lõi</strong>Địa chính <b>TT 26</b> • Địa hình <b>TT 68</b> • Ngoài trời <b>43</b> / Trong nhà <b>42</b> • Tọa độ <b>04</b> / Độ cao <b>11</b>.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Chế độ học bảng siêu tốc (Active Recall)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn primary" id="toggleRecallBtn" onclick="toggleRecall()">Bật che số để tự nhẩm</button>
+          <button class="btn" onclick="revealAll()">Hiện lại toàn bộ</button>
+        </div>
+      </div>
+      <p style="font-size:0.88rem;color:var(--muted);">
+        Bật <strong>"che số"</strong> → nhẩm quy luật nhân đôi / chia đôi → bấm vào từng ô để kiểm tra. Làm 2 lượt là thuộc sạch bảng đường chuyền và giải tích.
+      </p>
+    </div>
+
+    <!-- Bảng Đường chuyền -->
+    <div class="card priority">
+      <div class="card-head">
+        <h2>Bảng 1: Lưới đường chuyền (Slide 19–22) — TRỌNG TÂM SỐ 1</h2>
+        <span class="badge b-tip">Quy luật: Khép góc ×2 • Vòng khép = 3 × Tuyến nối • Tối đa 15 cạnh</span>
+      </div>
+      <div class="table-wrap">
+        <table class="recall-table">
+          <thead>
+            <tr>
+              <th>Chỉ tiêu</th>
+              <th>Hạng IV</th>
+              <th>Cấp 1</th>
+              <th>Cấp 2</th>
+              <th>Mẹo nhớ nhanh</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Chiều dài cạnh</td><td class="maskable">250 m – 2 km</td><td class="maskable">120 – 800 m</td><td class="maskable">80 – 350 m</td><td style="color:var(--green)">Đầu dưới ~chia 2: 250 → 120 → 80</td></tr>
+            <tr><td>Nối 2 điểm cấp cao (km)</td><td class="maskable">10</td><td class="maskable">5</td><td class="maskable">3</td><td style="color:var(--green)">10 – 5 – 3</td></tr>
+            <tr><td>Cấp cao đến nút (km)</td><td class="maskable">7</td><td class="maskable">3</td><td class="maskable">2</td><td style="color:var(--green)">7 – 3 – 2</td></tr>
+            <tr><td>Nút đến nút (km)</td><td class="maskable">5</td><td class="maskable">2</td><td class="maskable">1,5</td><td style="color:var(--green)">5 – 2 – 1,5</td></tr>
+            <tr><td>Vòng khép (km)</td><td class="maskable">30</td><td class="maskable">15</td><td class="maskable">9</td><td style="color:var(--green)">Đúng ×3 tuyến nối (10/5/3)</td></tr>
+            <tr><td>Số cạnh tối đa</td><td class="maskable">15</td><td class="maskable">15</td><td class="maskable">15</td><td style="color:var(--green)">Chốt cứng 15 (khác tam giác 10)</td></tr>
+            <tr><td>Sai số đo góc</td><td class="maskable">2"</td><td class="maskable">5"</td><td class="maskable">10"</td><td style="color:var(--green)">2 – 5 – 10</td></tr>
+            <tr><td>Khép góc (nhân √n)</td><td class="maskable">5"</td><td class="maskable">10"</td><td class="maskable">20"</td><td style="color:var(--green)">Nhân 2: 5 → 10 → 20</td></tr>
+            <tr><td>Khép tương đối</td><td class="maskable">1:25.000</td><td class="maskable">1:10.000</td><td class="maskable">1:5.000</td><td style="color:var(--green)">25k → 10k → 5k</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Bảng Giải tích & Tam giác -->
+    <div class="grid-2">
+      <div class="card priority">
+        <div class="card-head">
+          <h2>Bảng 2: Lưới giải tích (Slide 23–26)</h2>
+          <span class="badge b-tip">Đo góc y hệt ĐC Cấp 1–2 (5" / 10")</span>
+        </div>
+        <div class="table-wrap">
+          <table class="recall-table">
+            <thead>
+              <tr><th>Chỉ tiêu</th><th>Cấp 1</th><th>Cấp 2</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Cạnh</td><td class="maskable">1 – 5 km</td><td class="maskable">1 – 3 km</td></tr>
+              <tr><td>Góc nhỏ nhất (chuỗi / chêm)</td><td class="maskable">30° / 20°</td><td class="maskable">30° / 20°</td></tr>
+              <tr><td>Số tam giác tối đa</td><td class="maskable">10</td><td class="maskable">10</td></tr>
+              <tr><td>Khép tam giác</td><td class="maskable">20"</td><td class="maskable">40"</td></tr>
+              <tr><td>Đo góc</td><td class="maskable">5"</td><td class="maskable">10"</td></tr>
+              <tr><td>Cạnh khởi đầu</td><td class="maskable">1:50.000</td><td class="maskable">1:20.000</td></tr>
+              <tr><td>Cạnh yếu nhất</td><td class="maskable">1:20.000</td><td class="maskable">1:10.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip" style="margin-top:10px;">
+          <strong>Tam giác nhà nước III / IV:</strong> Cạnh <strong>5–8 / 2–5 km</strong> • Đo góc <strong>1",5 / 2",0</strong> • Cạnh yếu <strong>1:120.000 / 1:70.000</strong>.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Bảng 3: Tọa độ QG &amp; Độ cao QG</h2>
+          <span class="badge b-slide">Slide 12–18</span>
+        </div>
+        <h3>Lưới tọa độ quốc gia (GNSS)</h3>
+        <div class="table-wrap">
+          <table class="recall-table">
+            <thead>
+              <tr><th>Cấp / Hạng</th><th>km² / 1 điểm</th><th>Cách nhau</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Cấp 0</td><td class="maskable">10.000 – 15.000</td><td class="maskable">100 – 150 km</td></tr>
+              <tr><td>Hạng I</td><td class="maskable" colspan="2">Có sẵn, không xây lại</td></tr>
+              <tr><td>Hạng II</td><td class="maskable">700 – 1.000</td><td class="maskable">25 – 30 km</td></tr>
+              <tr><td>Hạng III đồng bằng</td><td class="maskable">5 – 15</td><td class="maskable">2 – 4 km</td></tr>
+              <tr><td>Hạng III núi</td><td class="maskable">25 – 50</td><td class="maskable">5 – 7 km</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Sai số khép lưới độ cao (mm, nhân √L, L là km)</h3>
+        <div class="table-wrap">
+          <table class="recall-table">
+            <thead>
+              <tr><th>Địa hình</th><th>Hạng I</th><th>Hạng II</th><th>Hạng III</th><th>Hạng IV</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Bằng phẳng</td><td class="maskable">2√L</td><td class="maskable">4√L</td><td class="maskable">10√L</td><td class="maskable">20√L</td></tr>
+              <tr><td>Dốc núi (&gt;15 trạm/km)</td><td class="maskable">3√L</td><td class="maskable">5√L</td><td class="maskable">12√L</td><td class="maskable">25√L</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: QUIZ ==================== -->
+  <section id="tab-quiz" class="panel">
+    <div class="quiz-controls">
+      <div class="filter-pills" id="topicPills">
+        <button class="pill active" onclick="setTopic('core', this)">Cốt lõi Slide 1–27, ít số (35)</button>
+        <button class="pill" onclick="setTopic('s127', this)">Full Slide 1–27 (55)</button>
+        <button class="pill" onclick="setTopic('duongchuyen', this)">Đường chuyền &amp; Đo vẽ (15)</button>
+        <button class="pill" onclick="setTopic('tamgiac', this)">Tam giác &amp; Giải tích (12)</button>
+        <button class="pill" onclick="setTopic('quocgia', this)">Tọa độ &amp; Độ cao QG (14)</button>
+        <button class="pill" onclick="setTopic('bando', this)">Bản đồ &amp; Hiện trạng (14)</button>
+        <button class="pill" onclick="setTopic('all', this)">Tất cả cả 34 slide (60)</button>
+        <button class="pill" onclick="setTopic('wrong', this)">Làm lại câu sai (<span id="wrongCount">0</span>)</button>
+      </div>
+      <div class="quiz-stats">
+        <span style="color:var(--accent)">Câu: <span id="qPos">1/56</span></span>
+        <span style="color:var(--green)">Đúng: <span id="qRight">0</span></span>
+        <span style="color:var(--red)">Sai: <span id="qWrong">0</span></span>
+        <button class="btn" id="autoNextBtn" onclick="toggleAutoNext()">Tự nhảy khi đúng: BẬT</button>
+        <button class="btn" onclick="shufflePool()">Xáo trộn</button>
+        <button class="btn" onclick="resetQuiz()">Làm mới</button>
+      </div>
+      <div style="width:100%;font-size:0.78rem;color:var(--muted);">Phím nhanh: bấm <strong>1–4</strong> (hoặc <strong>A–D</strong>) để chọn đáp án • <strong>Enter / Space / →</strong> sang câu tiếp • Không biết cứ đoán bừa rồi liếc dòng KEY màu xanh.</div>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" id="qProgress"></div></div>
+
+    <div class="quiz-card" id="quizContainer"></div>
+  </section>
+
+  <!-- ==================== TAB 4: TRAPS & DISCREPANCIES ==================== -->
+  <section id="tab-traps" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2>Mục 4: 5 cặp dễ nhầm nhất (Bẫy thi kinh điển)</h2>
+          <span class="badge b-warn">PHẢI THUỘC LÒNG</span>
+        </div>
+        <ul class="clean">
+          <li><strong>Hòn Dấu vs N00:</strong> Hòn Dấu là <strong>gốc độ cao</strong>, KHÔNG phải gốc tọa độ (gốc VN-2000 là N00, đường Hoàng Quốc Việt; gốc HN-72 là Pháo Đài Láng).</li>
+          <li><strong>Cấp 0:</strong> Gọi là <strong>Cấp 0</strong>, KHÔNG có Hạng 0.</li>
+          <li><strong>Hạng IV đường chuyền vs Tam giác hạng IV:</strong> Đường chuyền hạng IV cạnh <strong>0,25–2 km</strong> (250 m–2 km), còn Tam giác hạng IV cạnh <strong>2–5 km</strong>.</li>
+          <li><strong>15 vs 10:</strong> <strong>15</strong> là số cạnh tối đa của đường chuyền; <strong>10</strong> là số tam giác tối đa trong chuỗi giải tích.</li>
+          <li><strong>TT 26 vs TT 68:</strong> Địa chính là <strong>TT 26/2024</strong>; Địa hình là <strong>TT 68/2015</strong>.</li>
+          <li><strong>Tên lưới tam giác/giải tích:</strong> Chỉ có <em>Tam giác hạng IV</em>, <em>Giải tích cấp 1</em>, <em>Giải tích cấp 2</em>. Không có giải tích hạng IV hay tam giác cấp 1, 2.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Mục 5: 6 chỗ đang lệch / chưa xác minh (Nói rõ, không đoán)</h2>
+          <span class="badge b-warn">LÝ THUYẾT THEO SLIDE</span>
+        </div>
+        <ul class="clean">
+          <li><strong>Giải tích cấp 2:</strong> Slide ghi cạnh <strong>1–3 km</strong>; ghi âm lúc nói thiết kế có nhắc 600–650 m và 700–800 m → <em>Lý thuyết theo slide, làm đồ án thì hỏi lại thầy.</em></li>
+          <li><strong>Hạng III tọa độ:</strong> Bản chép có câu 5–10 km; Slide và QCVN 04 là <strong>2–4 km</strong> (đồng bằng), <strong>5–7 km</strong> (núi) → <em>Theo slide &amp; QCVN 04.</em></li>
+          <li><strong>Mốc độ cao gần sông:</strong> Ghi âm nói không; Slide cho phép <strong>dọc bờ sông lớn khi khó</strong> → <em>Theo slide.</em></li>
+          <li><strong>Đường chuyền hạng IV đo góc:</strong> Slide ghi <strong>2"</strong>; quy phạm thủy lợi 14TCN 22-2002 ghi 2",5 → <em>Môn này theo slide (2").</em></li>
+          <li><strong>Hệ tọa độ file mốc thầy gửi:</strong> Bản chép không rõ → <em>Không suy đoán.</em></li>
+          <li><strong>Số người để được cấp giấy phép đo đạc:</strong> <em>Chưa xác minh được</em> trong 2 buổi ghi âm và slide.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ==================== TAB SWITCH ====================
+function switchTab(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  const map = { learn: 0, tables: 1, quiz: 2, traps: 3 };
+  document.querySelectorAll('.tab-btn')[map[id]].classList.add('active');
+}
+
+// ==================== ACTIVE RECALL TABLES ====================
+let recallOn = false;
+function toggleRecall() {
+  recallOn = !recallOn;
+  document.querySelectorAll('.recall-table').forEach(t => {
+    t.classList.toggle('recall-on', recallOn);
+    if (recallOn) {
+      t.querySelectorAll('td.maskable').forEach(td => td.classList.remove('revealed'));
+    }
+  });
+  document.getElementById('toggleRecallBtn').textContent = recallOn ? 'Tắt chế độ che số' : 'Bật che số để tự nhẩm';
+}
+function revealAll() {
+  document.querySelectorAll('td.maskable').forEach(td => td.classList.add('revealed'));
+}
+document.addEventListener('click', (e) => {
+  if (recallOn && e.target.classList.contains('maskable')) {
+    e.target.classList.toggle('revealed');
+  }
+});
+
+// ==================== MINI SVG HELPERS FOR QUIZ ====================
+const SVGS = {
+  duongchuyen: `<svg viewBox="0 0 380 80" width="380" height="80">
+    <polygon points="24,42 16,56 32,56" fill="#fbbf24"/>
+    <polyline points="24,51 95,24 185,52 275,26 350,51" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+    <circle cx="95" cy="24" r="4" fill="#34d399"/><circle cx="185" cy="52" r="4" fill="#34d399"/><circle cx="275" cy="26" r="4" fill="#34d399"/>
+    <polygon points="350,42 342,56 358,56" fill="#fbbf24"/>
+    <text x="190" y="72" text-anchor="middle" fill="#94a3b8" font-size="10">Đường chuyền: Hạng IV → Cấp 1 → Cấp 2</text>
+  </svg>`,
+  tamgiac: `<svg viewBox="0 0 380 85" width="380" height="85">
+    <polygon points="40,65 100,15 160,65" fill="rgba(129,140,248,0.15)" stroke="#818cf8" stroke-width="1.8"/>
+    <polygon points="100,15 160,65 220,15" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" stroke-width="1.8"/>
+    <polygon points="160,65 220,15 280,65" fill="rgba(129,140,248,0.15)" stroke="#818cf8" stroke-width="1.8"/>
+    <line x1="40" y1="65" x2="100" y2="15" stroke="#fbbf24" stroke-width="2.8"/>
+    <line x1="220" y1="15" x2="280" y2="65" stroke="#f87171" stroke-width="2.8"/>
+    <text x="190" y="80" text-anchor="middle" fill="#94a3b8" font-size="10">Chuỗi tam giác giải tích (khởi đầu vàng → yếu nhất đỏ)</text>
+  </svg>`,
+  docao: `<svg viewBox="0 0 380 70" width="380" height="70">
+    <rect x="10" y="16" width="76" height="36" rx="6" fill="#1e293b" stroke="#fbbf24"/>
+    <text x="48" y="38" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700">Hòn Dấu</text>
+    <line x1="86" y1="34" x2="108" y2="34" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="108" y="16" width="60" height="36" rx="6" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="138" y="38" text-anchor="middle" fill="#38bdf8" font-size="10.5">Hạng I</text>
+    <line x1="168" y1="34" x2="190" y2="34" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="190" y="16" width="60" height="36" rx="6" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="220" y="38" text-anchor="middle" fill="#38bdf8" font-size="10.5">Hạng II</text>
+    <line x1="250" y1="34" x2="272" y2="34" stroke="#34d399" stroke-width="1.5"/>
+    <rect x="272" y="16" width="96" height="36" rx="6" fill="#1e293b" stroke="#34d399"/>
+    <text x="320" y="38" text-anchor="middle" fill="#34d399" font-size="10.5">Hạng III, IV</text>
+  </svg>`,
+  tyle: `<svg viewBox="0 0 380 60" width="380" height="60">
+    <rect x="10" y="12" width="110" height="36" rx="6" fill="rgba(251,191,36,0.14)" stroke="#fbbf24"/>
+    <text x="65" y="34" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700">2.000 • 5.000</text>
+    <rect x="132" y="12" width="238" height="36" rx="6" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
+    <text x="251" y="34" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">10.000 trở xuống (25k..1M)</text>
+  </svg>`
+};
+
+// ==================== 56 QUIZ QUESTIONS ====================
+const QUESTIONS = [
+  // ---------- NHÓM 1: ĐƯỜNG CHUYỀN & ĐO VẼ (14 CÂU) ----------
+  {
+    id: 1, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Chiều dài cạnh của lưới đường chuyền Hạng IV theo slide là bao nhiêu?',
+    opts: ['120 – 800 m', '250 m – 2 km', '80 – 350 m', '2 – 5 km'],
+    ans: 1,
+    explain: 'Đường chuyền Hạng IV: 250 m – 2 km. Nhiễu: 120–800 m (ĐC Cấp 1), 80–350 m (ĐC Cấp 2), 2–5 km (Tam giác hạng IV — bẫy kinh điển).',
+    key: 'Đầu dưới đường chuyền ~chia đôi: 250 m → 120 m → 80 m.',
+    src: 'Slide 19–22'
+  },
+  {
+    id: 2, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Chiều dài cạnh của lưới đường chuyền Cấp 1 và Cấp 2 lần lượt là?',
+    opts: ['250 m – 2 km và 120 – 800 m', '1 – 5 km và 1 – 3 km', '120 – 800 m và 80 – 350 m', '500 – 1.500 m và 100 – 500 m'],
+    ans: 2,
+    explain: 'Đường chuyền Cấp 1: 120–800 m; Cấp 2: 80–350 m. Nhiễu: 250 m–2 km (ĐC Hạng IV), 1–5 km & 1–3 km (Giải tích Cấp 1 & 2).',
+    key: 'ĐC C1: 120–800 m • ĐC C2: 80–350 m.',
+    src: 'Slide 19–22'
+  },
+  {
+    id: 3, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Chiều dài tuyến nối 2 điểm cấp cao của đường chuyền Hạng IV, Cấp 1, Cấp 2 lần lượt là?',
+    opts: ['10 km ; 5 km ; 3 km', '7 km ; 3 km ; 2 km', '30 km ; 15 km ; 9 km', '5 km ; 2 km ; 1,5 km'],
+    ans: 0,
+    explain: 'Nối 2 điểm cấp cao: 10 – 5 – 3 km. Nhiễu: 7–3–2 km (cấp cao → nút), 5–2–1,5 km (nút → nút), 30–15–9 km (vòng khép).',
+    key: 'Nối 2 cấp cao: 10 – 5 – 3 km.',
+    src: 'Slide 19–22'
+  },
+  {
+    id: 4, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Chiều dài tuyến từ điểm cấp cao đến điểm nút của đường chuyền Hạng IV, Cấp 1, Cấp 2 lần lượt là?',
+    opts: ['10 km ; 5 km ; 3 km', '5 km ; 2 km ; 1,5 km', '7 km ; 3 km ; 2 km', '30 km ; 15 km ; 9 km'],
+    ans: 2,
+    explain: 'Cấp cao → nút: 7 km (Hạng IV), 3 km (Cấp 1), 2 km (Cấp 2). Nhiễu: 10–5–3 km (nối 2 cấp cao), 5–2–1,5 km (nút → nút).',
+    key: 'Cấp cao → nút: 7 – 3 – 2 km.',
+    src: 'Slide 19–22'
+  },
+  {
+    id: 5, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Chiều dài tuyến từ nút đến nút của đường chuyền Hạng IV, Cấp 1, Cấp 2 lần lượt là?',
+    opts: ['7 km ; 3 km ; 2 km', '5 km ; 2 km ; 1,5 km', '10 km ; 5 km ; 3 km', '3 km ; 2 km ; 1 km'],
+    ans: 1,
+    explain: 'Nút → nút: 5 km (Hạng IV), 2 km (Cấp 1), 1,5 km (Cấp 2). Nhiễu 7–3–2 km là cấp cao → nút.',
+    key: 'Nút → nút: 5 – 2 – 1,5 km.',
+    src: 'Slide 19–22'
+  },
+  {
+    id: 6, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Chiều dài vòng khép tối đa của đường chuyền Hạng IV, Cấp 1, Cấp 2 lần lượt là?',
+    opts: ['20 km ; 10 km ; 6 km', '15 km ; 9 km ; 5 km', '10 km ; 5 km ; 3 km', '30 km ; 15 km ; 9 km'],
+    ans: 3,
+    explain: 'Vòng khép: 30 km (Hạng IV), 15 km (Cấp 1), 9 km (Cấp 2) — đúng bằng 3 lần tuyến nối 2 điểm cấp cao (10 – 5 – 3 km).',
+    key: 'Vòng khép = 3 × tuyến nối → 30 – 15 – 9 km.',
+    src: 'Slide 19–22'
+  },
+  {
+    id: 7, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Số cạnh tối đa trong một tuyến đường chuyền (Hạng IV, Cấp 1, Cấp 2) là bao nhiêu?',
+    opts: ['10 cạnh', '12 cạnh', '15 cạnh', '20 cạnh'],
+    ans: 2,
+    explain: 'Cả 3 cấp đường chuyền đều chốt cứng tối đa 15 cạnh. Nhiễu 10 là số tam giác tối đa trong chuỗi giải tích.',
+    key: 'Đường chuyền = 15 cạnh • Chuỗi tam giác = 10 tam giác.',
+    src: 'Slide 19–22'
+  },
+  {
+    id: 8, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Sai số đo góc của đường chuyền Hạng IV, Cấp 1, Cấp 2 theo slide lần lượt là?',
+    opts: ['2" ; 5" ; 10"', '5" ; 10" ; 20"', '1",5 ; 2",0 ; 5"', '2",5 ; 5" ; 10"'],
+    ans: 0,
+    explain: 'Theo slide: 2" (Hạng IV), 5" (Cấp 1), 10" (Cấp 2). Lưu ý: 2",5 là của quy phạm thủy lợi 14TCN 22-2002, môn này theo slide (2"). Nhiễu 5"–10"–20" là sai số khép góc (nhân √n).',
+    key: 'Đo góc đường chuyền: 2" – 5" – 10" (theo slide).',
+    src: 'Slide 19–22'
+  },
+  {
+    id: 9, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Sai số khép góc cho phép (nhân √n) của đường chuyền Hạng IV, Cấp 1, Cấp 2 lần lượt là?',
+    opts: ['2" ; 5" ; 10"', '10" ; 20" ; 40"', '5" ; 10" ; 20"', '5" ; 15" ; 30"'],
+    ans: 2,
+    explain: 'Khép góc đường chuyền: 5"√n (Hạng IV), 10"√n (Cấp 1), 20"√n (Cấp 2). Nhiễu 2"–5"–10" là sai số đo góc; 20"–40" là khép tam giác giải tích.',
+    key: 'Khép góc đường chuyền nhân đôi: 5" → 10" → 20" (nhân √n).',
+    src: 'Slide 19–22'
+  },
+  {
+    id: 10, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Sai số khép tương đối của đường chuyền Hạng IV, Cấp 1, Cấp 2 lần lượt là?',
+    opts: ['1:50.000 ; 1:20.000 ; 1:10.000', '1:25.000 ; 1:10.000 ; 1:5.000', '1:70.000 ; 1:25.000 ; 1:10.000', '1:20.000 ; 1:10.000 ; 1:5.000'],
+    ans: 1,
+    explain: 'Đường chuyền: 1:25.000 (Hạng IV), 1:10.000 (Cấp 1), 1:5.000 (Cấp 2). Nhiễu 1:50k/1:20k là cạnh khởi đầu giải tích; 1:70k là cạnh yếu tam giác hạng IV.',
+    key: 'Khép tương đối ĐC: 1:25k → 1:10k → 1:5k.',
+    src: 'Slide 19–22'
+  },
+  {
+    id: 11, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Đường chuyền là đường gãy khúc (đường sườn, đa giác). Khi đo góc ngoặt và cạnh, cần tối thiểu yếu tố khởi đầu nào?',
+    opts: ['3 góc và 1 cạnh khởi đầu', '1 phương vị và 1 tọa độ', '2 tọa độ và 2 độ cao', '1 gốc độ cao Hòn Dấu'],
+    ans: 1,
+    explain: 'Đường chuyền cần 1 phương vị và 1 tọa độ. Nhiễu "3 góc và 1 cạnh khởi đầu" là nguyên lý lưới tam giác.',
+    key: 'Đường chuyền = 1 phương vị + 1 tọa độ.',
+    src: 'Slide 19–22'
+  },
+  {
+    id: 12, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Cách chọn dạng đường chuyền theo khu vực và cách bố trí điểm GPS nào sau đây là ĐÚNG?',
+    opts: [
+      'Khu kéo dài: nối 2 đầu cấp cao; khu nhỏ: khép kín; khu rộng: lưới đường chuyền; GPS: từng cặp điểm thông hướng',
+      'Khu nhỏ: nối 2 đầu cấp cao; khu kéo dài: vòng khép kín; GPS: chỉ cần 1 điểm đơn lẻ',
+      'Khu rộng: chỉ dùng đường treo; GPS: không cần thông hướng',
+      'Khu kéo dài: dùng lưới tam giác; khu rộng: chỉ dùng 1 vòng khép'
+    ],
+    ans: 0,
+    explain: 'Khu kéo dài → nối 2 đầu cấp cao; khu nhỏ → khép kín; khu rộng → lưới đường chuyền; GPS → bố trí từng cặp điểm thông hướng.',
+    key: 'Kéo dài = nối 2 đầu • Nhỏ = khép kín • Rộng = lưới • GPS = cặp thông hướng.',
+    src: 'Slide 19–22'
+  },
+  {
+    id: 13, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Chỉ tiêu của lưới đo vẽ Cấp 1 và Cấp 2 (vị trí điểm / cạnh / khép) lần lượt là?',
+    opts: [
+      'Vị trí điểm 5 / 7 cm; cạnh 1/25.000 và 1/10.000; khép 1/10.000 và 1/5.000',
+      'Vị trí điểm 2 / 5 cm; cạnh 1/50.000 và 1/20.000; khép 1/25.000 và 1/10.000',
+      'Vị trí điểm 7 / 10 cm; cạnh 1/10.000 và 1/5.000; khép 1/5.000 và 1/2.000',
+      'Vị trí điểm 5 / 7 cm; cạnh 1/20.000 và 1/10.000; khép 1/25.000 và 1/10.000'
+    ],
+    ans: 0,
+    explain: 'Lưới đo vẽ làm dày điểm đo chi tiết (thầy: hay dùng cho 1:500). Cấp 1/Cấp 2: vị trí điểm 5/7 cm; cạnh 1/25.000 & 1/10.000; khép 1/10.000 & 1/5.000.',
+    key: 'Đo vẽ C1/C2: 5–7 cm • cạnh 25k/10k • khép 10k/5k.',
+    src: 'Slide 27'
+  },
+  {
+    id: 14, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Theo lời thầy khi thiết kế lưới đo vẽ / đường chuyền, nguyên tắc về hình học cạnh và tuyến là gì?',
+    opts: [
+      'Cạnh liền kề không chênh quá 3 lần; được phép cắt chéo nếu đo bằng GPS',
+      'Cạnh liền kề phải bằng nhau tuyệt đối',
+      'Cạnh liền kề không chênh quá 2 lần; đường chuyền không cắt chéo',
+      'Chỉ cần không vượt quá 10 cạnh trong một vòng'
+    ],
+    ans: 2,
+    explain: 'Lời thầy dặn rõ: cạnh liền kề không chênh quá 2 lần và đường chuyền không cắt chéo.',
+    key: 'Chênh ≤ 2 lần • Không cắt chéo.',
+    src: 'Lời thầy (Slide 27)'
+  },
+
+  // ---------- NHÓM 2: TAM GIÁC & GIẢI TÍCH (11 CÂU) ----------
+  {
+    id: 15, topic: 'tamgiac', svg: 'tamgiac',
+    q: 'Nguyên lý cơ bản và phân loại của lưới tam giác là gì?',
+    opts: [
+      'Đo góc ngoặt và cạnh; gồm 2 loại: hở và khép kín',
+      'Đo 3 góc và 1 cạnh khởi đầu; gồm 2 loại: đo góc, đo cạnh',
+      'Đo 1 góc và 3 cạnh; gồm 2 loại: phẳng và dốc núi',
+      'Đo độ cao hình học; gồm 2 loại: khung và trực tiếp'
+    ],
+    ans: 1,
+    explain: 'Cơ bản lưới tam giác: đo 3 góc và 1 cạnh khởi đầu; có 2 loại là đo góc và đo cạnh. Nhiễu "đo góc ngoặt và cạnh" là của đường chuyền.',
+    key: 'Tam giác = 3 góc + 1 cạnh khởi đầu (đo góc / đo cạnh).',
+    src: 'Slide 23–26'
+  },
+  {
+    id: 16, topic: 'tamgiac', svg: 'tamgiac',
+    q: 'Cách gọi TÊN LƯỚI nào sau đây là ĐÚNG theo quy chuẩn trong slide?',
+    opts: [
+      'Giải tích hạng IV, Tam giác cấp 1, Tam giác cấp 2',
+      'Tam giác hạng IV, Giải tích cấp 1, Giải tích cấp 2',
+      'Tam giác cấp 1, Tam giác cấp 2, Giải tích hạng III',
+      'Tam giác hạng IV, Giải tích hạng IV, Đo vẽ hạng I'
+    ],
+    ans: 1,
+    explain: 'Tên đúng: Tam giác hạng IV, Giải tích cấp 1, Giải tích cấp 2. KHÔNG có giải tích hạng IV hay tam giác cấp 1, 2.',
+    key: 'Hạng → Tam giác • Cấp 1, 2 → Giải tích.',
+    src: 'Slide 23–26 (Thầy dặn chú ý)'
+  },
+  {
+    id: 17, topic: 'tamgiac', svg: 'tamgiac',
+    q: 'Thông số của Tam giác nhà nước Hạng III (cạnh / đo góc / cạnh yếu) là?',
+    opts: [
+      'Cạnh 2–5 km ; đo góc 2",0 ; cạnh yếu 1:70.000',
+      'Cạnh 5–8 km ; đo góc 1",5 ; cạnh yếu 1:120.000',
+      'Cạnh 1–5 km ; đo góc 5" ; cạnh yếu 1:20.000',
+      'Cạnh 25–30 km ; đo góc 1",5 ; cạnh yếu 1:120.000'
+    ],
+    ans: 1,
+    explain: 'Tam giác nhà nước Hạng III: cạnh 5–8 km, đo góc 1",5, cạnh yếu 1:120.000. Nhiễu 2–5 km / 2",0 / 1:70.000 thuộc Tam giác nhà nước Hạng IV.',
+    key: 'TG III: 5–8 km • 1",5 • 1:120.000.',
+    src: 'Slide 23–26'
+  },
+  {
+    id: 18, topic: 'tamgiac', svg: 'tamgiac',
+    q: 'Thông số của Tam giác nhà nước Hạng IV (cạnh / đo góc / cạnh yếu) là?',
+    opts: [
+      'Cạnh 250 m – 2 km ; đo góc 2" ; cạnh yếu 1:25.000',
+      'Cạnh 5–8 km ; đo góc 1",5 ; cạnh yếu 1:120.000',
+      'Cạnh 2–5 km ; đo góc 2",0 ; cạnh yếu 1:70.000',
+      'Cạnh 1–3 km ; đo góc 10" ; cạnh yếu 1:10.000'
+    ],
+    ans: 2,
+    explain: 'Tam giác nhà nước Hạng IV: cạnh 2–5 km, đo góc 2",0, cạnh yếu 1:70.000. Nhiễu 250 m–2 km là Đường chuyền hạng IV (bẫy hay gặp!).',
+    key: 'TG IV: 2–5 km • 2",0 • 1:70.000 (khác ĐC IV: 0,25–2 km).',
+    src: 'Slide 23–26'
+  },
+  {
+    id: 19, topic: 'tamgiac', svg: 'tamgiac',
+    q: 'Lưới giải tích đóng vai trò gì và chiều dài cạnh theo slide của Giải tích Cấp 1, Cấp 2 là bao nhiêu?',
+    opts: [
+      'Lưới khống chế quốc gia; cạnh 5–8 km (C1) và 2–5 km (C2)',
+      'Lưới khống chế khu vực; cạnh 1–5 km (C1) và 1–3 km (C2)',
+      'Lưới đo vẽ chi tiết; cạnh 120–800 m (C1) và 80–350 m (C2)',
+      'Lưới khống chế khu vực; cạnh 250 m–2 km (C1) và 120–800 m (C2)'
+    ],
+    ans: 1,
+    explain: 'Giải tích là lưới khống chế khu vực. Theo slide: cạnh Cấp 1 là 1–5 km, Cấp 2 là 1–3 km. (Lưu ý mục 5: ghi âm lúc nói thiết kế có nhắc 600–650 m và 700–800 m, lý thuyết theo slide).',
+    key: 'Giải tích = khu vực • Cạnh: 1–5 km (C1) / 1–3 km (C2).',
+    src: 'Slide 23–26'
+  },
+  {
+    id: 20, topic: 'tamgiac', svg: 'tamgiac',
+    q: 'Góc nhỏ nhất cho phép trong chuỗi tam giác và trong điểm chêm của lưới Giải tích (Cấp 1 và Cấp 2) là?',
+    opts: ['20° (chuỗi) và 30° (chêm)', '30° (chuỗi) và 20° (chêm)', '40° (chuỗi) và 20° (chêm)', '30° (chuỗi) và 15° (chêm)'],
+    ans: 1,
+    explain: 'Cả Giải tích Cấp 1 và Cấp 2 đều yêu cầu góc nhỏ nhất: chuỗi ≥ 30°, chêm ≥ 20°.',
+    key: 'Chuỗi 30° • Chêm 20° (giống nhau cả 2 cấp).',
+    src: 'Slide 23–26'
+  },
+  {
+    id: 21, topic: 'tamgiac', svg: 'tamgiac',
+    q: 'Số tam giác tối đa trong chuỗi của lưới Giải tích Cấp 1 và Cấp 2 là bao nhiêu?',
+    opts: ['15 tam giác', '10 tam giác', '12 tam giác', '8 tam giác'],
+    ans: 1,
+    explain: 'Số tam giác tối đa là 10 (cả Cấp 1 và Cấp 2). Nhiễu 15 là số cạnh tối đa của đường chuyền.',
+    key: '10 = số tam giác trong chuỗi • 15 = số cạnh đường chuyền.',
+    src: 'Slide 23–26'
+  },
+  {
+    id: 22, topic: 'tamgiac', svg: 'tamgiac',
+    q: 'Sai số khép tam giác cho phép của Giải tích Cấp 1 và Cấp 2 lần lượt là?',
+    opts: ['10" và 20"', '20" và 40"', '5" và 10"', '15" và 30"'],
+    ans: 1,
+    explain: 'Khép tam giác Giải tích: Cấp 1 là 20", Cấp 2 là 40". Nhiễu 5"/10" là sai số đo góc; 10"/20" là khép góc đường chuyền Cấp 1/2 (nhân √n).',
+    key: 'Khép tam giác giải tích: 20" → 40" (nhân 2).',
+    src: 'Slide 23–26'
+  },
+  {
+    id: 23, topic: 'tamgiac', svg: 'tamgiac',
+    q: 'Sai số đo góc của Giải tích Cấp 1 và Cấp 2 lần lượt là?',
+    opts: ['2" và 5"', '5" và 10"', '10" và 20"', '1",5 và 2",0'],
+    ans: 1,
+    explain: 'Đo góc Giải tích: Cấp 1 là 5", Cấp 2 là 10" (y hệt đường chuyền Cấp 1 & Cấp 2). Nhiễu 1",5 & 2",0 là Tam giác nhà nước III & IV.',
+    key: 'Đo góc Giải tích = Đo góc ĐC C1, C2 = 5" và 10".',
+    src: 'Slide 23–26'
+  },
+  {
+    id: 24, topic: 'tamgiac', svg: 'tamgiac',
+    q: 'Độ chính xác cạnh khởi đầu của Giải tích Cấp 1 và Cấp 2 lần lượt là?',
+    opts: ['1:20.000 và 1:10.000', '1:50.000 và 1:20.000', '1:25.000 và 1:10.000', '1:120.000 và 1:70.000'],
+    ans: 1,
+    explain: 'Cạnh khởi đầu Giải tích: Cấp 1 là 1:50.000, Cấp 2 là 1:20.000. Nhiễu 1:20k & 1:10k là cạnh yếu nhất của Giải tích Cấp 1 & 2.',
+    key: 'Khởi đầu GT: 1:50.000 (C1) • 1:20.000 (C2).',
+    src: 'Slide 23–26'
+  },
+  {
+    id: 25, topic: 'tamgiac', svg: 'tamgiac',
+    q: 'Độ chính xác cạnh yếu nhất của Giải tích Cấp 1 và Cấp 2 lần lượt là?',
+    opts: ['1:50.000 và 1:20.000', '1:25.000 và 1:10.000', '1:20.000 và 1:10.000', '1:10.000 và 1:5.000'],
+    ans: 2,
+    explain: 'Cạnh yếu nhất Giải tích: Cấp 1 là 1:20.000, Cấp 2 là 1:10.000. Nhiễu 1:10k & 1:5k là khép tương đối đường chuyền Cấp 1 & 2.',
+    key: 'Yếu nhất GT: 1:20.000 (C1) → 1:10.000 (C2).',
+    src: 'Slide 23–26'
+  },
+
+  // ---------- NHÓM 3: LƯỚI TỌA ĐỘ & ĐỘ CAO QUỐC GIA (14 CÂU) ----------
+  {
+    id: 26, topic: 'quocgia', svg: null,
+    q: 'Lưới tọa độ quốc gia gồm các cấp hạng nào và chủ yếu đo bằng công nghệ gì?',
+    opts: [
+      'Hạng 0, I, II, III; chủ yếu đo cao hình học',
+      'Cấp 0, Hạng I, II, III; chủ yếu dùng GNSS',
+      'Cấp 0, Cấp 1, Cấp 2; chủ yếu dùng toàn đạc điện tử',
+      'Hạng I, II, III, IV; chủ yếu dùng GNSS'
+    ],
+    ans: 1,
+    explain: 'Lưới tọa độ quốc gia gồm Cấp 0, Hạng I, II, III (KHÔNG có Hạng 0), chủ yếu dùng GNSS. Nhiễu Hạng I–IV là lưới độ cao.',
+    key: 'Tọa độ QG: Cấp 0, I, II, III (GNSS) • Không có Hạng 0.',
+    src: 'Slide 12–14'
+  },
+  {
+    id: 27, topic: 'quocgia', svg: null,
+    q: 'Mật độ điểm và khoảng cách giữa các điểm lưới tọa độ quốc gia Cấp 0 là?',
+    opts: [
+      '700–1.000 km²/điểm ; cách nhau 25–30 km',
+      '10.000–15.000 km²/điểm ; cách nhau 100–150 km',
+      '25–50 km²/điểm ; cách nhau 5–7 km',
+      '5–15 km²/điểm ; cách nhau 2–4 km'
+    ],
+    ans: 1,
+    explain: 'Cấp 0: 10.000–15.000 km²/điểm, cách nhau 100–150 km. Nhiễu 700–1.000 / 25–30 km là Hạng II.',
+    key: 'Cấp 0: 10k–15k km² • 100–150 km.',
+    src: 'Slide 12–14'
+  },
+  {
+    id: 28, topic: 'quocgia', svg: null,
+    q: 'Đặc điểm của lưới tọa độ quốc gia Hạng I trong slide là gì?',
+    opts: [
+      'Mật độ 700–1.000 km²/điểm, xây mới toàn bộ bằng GNSS',
+      'Có sẵn, không xây lại',
+      'Là cơ sở trực tiếp để đo chi tiết tỷ lệ 1:500',
+      'Cách nhau 2–4 km ở đồng bằng'
+    ],
+    ans: 1,
+    explain: 'Slide nêu rõ: Lưới tọa độ Hạng I đã có sẵn, không xây lại.',
+    key: 'Tọa độ Hạng I = có sẵn, không xây lại.',
+    src: 'Slide 12–14'
+  },
+  {
+    id: 29, topic: 'quocgia', svg: null,
+    q: 'Mật độ điểm và khoảng cách giữa các điểm lưới tọa độ quốc gia Hạng II là?',
+    opts: [
+      '10.000–15.000 km²/điểm ; cách nhau 100–150 km',
+      '700–1.000 km²/điểm ; cách nhau 25–30 km',
+      '25–50 km²/điểm ; cách nhau 5–7 km',
+      '5–15 km²/điểm ; cách nhau 2–4 km'
+    ],
+    ans: 1,
+    explain: 'Hạng II: 700–1.000 km²/điểm, cách nhau 25–30 km. Nhiễu: Cấp 0 (10k–15k / 100–150 km), Hạng III núi (25–50 / 5–7 km).',
+    key: 'Hạng II: 700–1.000 km² • 25–30 km.',
+    src: 'Slide 12–14'
+  },
+  {
+    id: 30, topic: 'quocgia', svg: null,
+    q: 'Mật độ và khoảng cách lưới tọa độ Hạng III vùng ĐỒNG BẰNG theo slide & QCVN 04 là?',
+    opts: [
+      '25–50 km²/điểm ; cách nhau 5–7 km',
+      '5–15 km²/điểm ; cách nhau 2–4 km',
+      '5–15 km²/điểm ; cách nhau 5–10 km',
+      '700–1.000 km²/điểm ; cách nhau 25–30 km'
+    ],
+    ans: 1,
+    explain: 'Hạng III đồng bằng: 5–15 km²/điểm, cách nhau 2–4 km. Nhiễu 25–50 / 5–7 km là Hạng III núi. (Lưu ý mục 5: bản chép có câu 5–10 km nhưng slide & QCVN 04 là 2–4 và 5–7 km).',
+    key: 'Hạng III đồng bằng: 5–15 km² • 2–4 km.',
+    src: 'Slide 12–14 & QCVN 04'
+  },
+  {
+    id: 31, topic: 'quocgia', svg: null,
+    q: 'Mật độ và khoảng cách lưới tọa độ Hạng III vùng NÚI theo slide & QCVN 04 là?',
+    opts: [
+      '5–15 km²/điểm ; cách nhau 2–4 km',
+      '25–50 km²/điểm ; cách nhau 5–7 km',
+      '700–1.000 km²/điểm ; cách nhau 25–30 km',
+      '10.000–15.000 km²/điểm ; cách nhau 100–150 km'
+    ],
+    ans: 1,
+    explain: 'Hạng III vùng núi: 25–50 km²/điểm, cách nhau 5–7 km.',
+    key: 'Hạng III núi: 25–50 km² • 5–7 km.',
+    src: 'Slide 12–14 & QCVN 04'
+  },
+  {
+    id: 32, topic: 'quocgia', svg: null,
+    q: 'Vai trò của lưới tọa độ Hạng III và sự tương ứng với lưới địa chính cơ sở là gì?',
+    opts: [
+      'Hạng III làm khung quốc gia; địa chính cơ sở tương ứng Hạng II',
+      'Hạng III là cơ sở phát triển lưới đo vẽ; địa chính cơ sở tương ứng Hạng III',
+      'Hạng III không dùng phát triển lưới đo vẽ; địa chính cơ sở tương ứng Cấp 0',
+      'Địa chính cơ sở tương ứng đường chuyền Cấp 2'
+    ],
+    ans: 1,
+    explain: 'Hạng III là cơ sở phát triển lưới đo vẽ. Lưới địa chính cơ sở tương ứng với Hạng III.',
+    key: 'Hạng III ↔ Địa chính cơ sở ↔ Phát triển lưới đo vẽ.',
+    src: 'Slide 12–14'
+  },
+  {
+    id: 33, topic: 'quocgia', svg: 'docao',
+    q: 'Điểm gốc tọa độ VN-2000, điểm gốc HN-72 và điểm gốc độ cao quốc gia lần lượt là?',
+    opts: [
+      'Hòn Dấu ; Pháo Đài Láng ; N00 (Hoàng Quốc Việt)',
+      'N00 (Hoàng Quốc Việt) ; Pháo Đài Láng ; Hòn Dấu',
+      'Pháo Đài Láng ; N00 (Hoàng Quốc Việt) ; Hòn Dấu',
+      'N00 (Hoàng Quốc Việt) ; Hòn Dấu ; Pháo Đài Láng'
+    ],
+    ans: 1,
+    explain: 'Gốc VN-2000: N00 (đường Hoàng Quốc Việt). Gốc HN-72: Pháo Đài Láng. Gốc độ cao: Hòn Dấu (không phải gốc tọa độ!).',
+    key: 'VN-2000 = N00 • HN-72 = Pháo Đài Láng • Độ cao = Hòn Dấu.',
+    src: 'Slide 12–18'
+  },
+  {
+    id: 34, topic: 'quocgia', svg: null,
+    q: 'Yêu cầu loại máy GNSS cho lưới tọa độ quốc gia Cấp 0, Hạng II và Hạng III là gì?',
+    opts: [
+      'Cấp 0 và Hạng II dùng máy 2 tần; Hạng III dùng 1 hoặc 2 tần',
+      'Chỉ Cấp 0 dùng máy 2 tần; Hạng II và III dùng máy 1 tần',
+      'Tất cả các cấp đều dùng máy 1 tần',
+      'Cấp 0 dùng 1 tần; Hạng III bắt buộc 2 tần'
+    ],
+    ans: 0,
+    explain: 'Cấp 0 và Hạng II đo máy 2 tần; Hạng III có thể dùng máy 1 hoặc 2 tần.',
+    key: 'Cấp 0 & II = 2 tần • Hạng III = 1 hoặc 2 tần.',
+    src: 'Slide 12–14'
+  },
+  {
+    id: 35, topic: 'quocgia', svg: null,
+    q: 'Sau năm 2000 hệ thống mốc có thay đổi gì, và cách tìm điểm tọa độ khác điểm độ cao ở chỗ nào?',
+    opts: [
+      'Tọa độ đo lại bằng GPS, độ cao không đổi; tìm điểm tọa độ đưa lên Google, tìm điểm độ cao cần sơ họa',
+      'Độ cao đo lại bằng GPS, tọa độ không đổi; cả hai đều chỉ cần đưa lên Google',
+      'Cả tọa độ và độ cao đều đo lại bằng GPS; tìm điểm tọa độ bắt buộc cần sơ họa',
+      'Tọa độ giữ nguyên HN-72; độ cao đổi gốc khỏi Hòn Dấu'
+    ],
+    ans: 0,
+    explain: 'Sau 2000 tọa độ đo lại bằng GPS, độ cao không đổi. Tìm điểm tọa độ: đưa lên Google; tìm điểm độ cao: cần sơ họa.',
+    key: 'Sau 2000: tọa độ đổi (GPS), độ cao giữ • Tọa độ = Google, Độ cao = sơ họa.',
+    src: 'Slide 12–14'
+  },
+  {
+    id: 36, topic: 'quocgia', svg: 'docao',
+    q: 'Lưới độ cao quốc gia đo bằng phương pháp nào, thuộc hệ độ cao gì và gồm mấy hạng?',
+    opts: [
+      'Đo cao hình học ; hệ độ cao chuẩn ; Hạng I đến IV',
+      'Đo cao lượng giác ; hệ độ cao chuẩn ; Cấp 0 đến Hạng III',
+      'Đo GNSS 2 tần ; hệ độ cao VN-2000 ; Hạng I đến IV',
+      'Đo cao hình học ; hệ độ cao HN-72 ; Hạng I đến III'
+    ],
+    ans: 0,
+    explain: 'Lưới độ cao quốc gia: đo cao hình học, gốc Hòn Dấu, hệ độ cao chuẩn, gồm Hạng I đến Hạng IV.',
+    key: 'Đo cao hình học • Hệ độ cao chuẩn • Hạng I–IV.',
+    src: 'Slide 15–18'
+  },
+  {
+    id: 37, topic: 'quocgia', svg: 'docao',
+    q: 'Phân vai các hạng trong lưới độ cao quốc gia và cách ví von của thầy là gì?',
+    opts: [
+      'I, II làm khung; III, IV phục vụ trực tiếp (Hòn Dấu = cụ tổ, I = ông, II = bố, III = con)',
+      'Chỉ Hạng I làm khung; II, III, IV phục vụ trực tiếp',
+      'I, II, III làm khung; chỉ Hạng IV phục vụ trực tiếp',
+      'Hạng III, IV làm khung; Hạng I, II phục vụ trực tiếp'
+    ],
+    ans: 0,
+    explain: 'Hạng I, II làm khung; Hạng III, IV phục vụ trực tiếp. Thầy ví: Hòn Dấu là cụ tổ, I là ông, II là bố, III là con.',
+    key: 'I, II = khung • III, IV = trực tiếp.',
+    src: 'Slide 15–18 & Lời thầy'
+  },
+  {
+    id: 38, topic: 'quocgia', svg: 'docao',
+    q: 'Quy định về tuyến đi của lưới độ cao Hạng I, II và Hạng III, IV theo slide là gì?',
+    opts: [
+      'Hạng 1, 2 dọc đường giao thông chính (khó thì đường đất ổn định, bờ sông lớn); Hạng 3, 4 phát triển từ 1, 2 (quá khó thì đường treo)',
+      'Hạng 1, 2 luôn đi theo đường treo; Hạng 3, 4 bắt buộc đi dọc quốc lộ',
+      'Tuyệt đối cấm đặt tuyến độ cao Hạng 1, 2 dọc bờ sông lớn trong mọi trường hợp',
+      'Hạng 3, 4 phát triển trực tiếp từ Hòn Dấu, không qua Hạng 1, 2'
+    ],
+    ans: 0,
+    explain: 'Theo slide: Hạng 1, 2 dọc đường giao thông chính (khó thì đường đất ổn định, bờ sông lớn); Hạng 3, 4 phát triển từ 1, 2 (quá khó thì đường treo). Lưu ý mục 5: ghi âm nói không đặt gần sông, nhưng slide cho phép dọc bờ sông lớn khi khó.',
+    key: '1,2 = giao thông chính (khó: đường đất ổn định, bờ sông lớn) • 3,4 = từ 1,2 (quá khó: đường treo).',
+    src: 'Slide 15–18'
+  },
+  {
+    id: 39, topic: 'quocgia', svg: 'docao',
+    q: 'Sai số khép cho phép (mm, L tính bằng km) của lưới độ cao Hạng I, II, III, IV vùng BẰNG PHẲNG và DỐC NÚI (>15 trạm/km) lần lượt là?',
+    opts: [
+      'Bằng phẳng: 2, 4, 10, 20 × √L • Dốc núi: 3, 5, 12, 25 × √L',
+      'Bằng phẳng: 3, 5, 12, 25 × √L • Dốc núi: 2, 4, 10, 20 × √L',
+      'Bằng phẳng: 2, 5, 10, 20 × √n • Dốc núi: 5, 10, 20, 40 × √n',
+      'Bằng phẳng: 1, 2, 5, 10 × √L • Dốc núi: 2, 4, 10, 20 × √L'
+    ],
+    ans: 0,
+    explain: 'Bằng phẳng: 2, 4, 10, 20 nhân √L. Dốc núi (trên 15 trạm/km): 3, 5, 12, 25 nhân √L. Cẩn thận nhầm √L (độ cao) với √n (khép góc đường chuyền).',
+    key: 'Phẳng: 2–4–10–20 • Dốc núi (>15 trạm/km): 3–5–12–25 (×√L).',
+    src: 'Slide 15–18'
+  },
+
+  // ---------- NHÓM 4: BẢN ĐỒ, CSDL, HIỆN TRẠNG & THÔNG TƯ (17 CÂU) ----------
+  {
+    id: 40, topic: 'bando', svg: null,
+    q: 'Bản đồ địa lý chung được chia thành 2 loại nào và ranh giới tỷ lệ ở đâu?',
+    opts: [
+      'Bản đồ địa hình (từ 1:1.000.000 trở lên, chi tiết hơn) và bản đồ khái quát (nhỏ hơn)',
+      'Bản đồ địa hình (từ 1:100.000 trở lên) và bản đồ chuyên đề (nhỏ hơn)',
+      'Bản đồ địa chính (từ 1:10.000 trở lên) và bản đồ địa hình (nhỏ hơn)',
+      'Bản đồ địa hình (nhỏ hơn 1:1.000.000) và bản đồ khái quát (từ 1:1.000.000 trở lên)'
+    ],
+    ans: 0,
+    explain: 'Bản đồ gồm địa lý chung và chuyên đề. Trong địa lý chung: bản đồ địa hình (từ 1:1.000.000 trở lên, chi tiết hơn) và bản đồ khái quát (nhỏ hơn).',
+    key: 'Địa lý chung = Địa hình (≥ 1:1M, chi tiết hơn) + Khái quát (< 1:1M).',
+    src: 'Slide 1–9'
+  },
+  {
+    id: 41, topic: 'bando', svg: null,
+    q: 'Theo Luật 2018, bản đồ địa hình thể hiện những nội dung nào?',
+    opts: [
+      'Địa hình, địa vật, địa danh theo hệ tọa độ, hệ độ cao, ở tỷ lệ xác định',
+      'Thửa đất, chủ sử dụng, mục đích sử dụng đất theo hệ tọa độ VN-2000',
+      'Chỉ thể hiện đường bình độ và điểm độ cao theo gốc Hòn Dấu',
+      'Chỉ thể hiện địa hình và giao thông, không cần địa danh'
+    ],
+    ans: 0,
+    explain: 'Luật 2018: bản đồ địa hình thể hiện địa hình, địa vật, địa danh theo hệ tọa độ, hệ độ cao, ở tỷ lệ xác định.',
+    key: '3 chữ "địa": địa hình + địa vật + địa danh.',
+    src: 'Slide 1–9'
+  },
+  {
+    id: 42, topic: 'bando', svg: null,
+    q: '7 nhóm lớp nội dung của bản đồ địa hình KHÔNG bao gồm nhóm nào sau đây?',
+    opts: [
+      'Cơ sở toán học, địa hình, thủy văn',
+      'Dân cư, giao thông',
+      'Biên giới địa giới, phủ thực vật',
+      'Hồ sơ địa chính và giá đất'
+    ],
+    ans: 3,
+    explain: '7 nhóm lớp: cơ sở toán học, địa hình, thủy văn, dân cư, giao thông, biên giới địa giới, phủ thực vật. Không có "hồ sơ địa chính và giá đất".',
+    key: '7 lớp: Toán học – Địa hình – Thủy văn – Dân cư – Giao thông – Biên giới địa giới – Phủ thực vật.',
+    src: 'Slide 1–9'
+  },
+  {
+    id: 43, topic: 'bando', svg: null,
+    q: 'Phát biểu nào ĐÚNG về Dữ liệu nền địa lý và CSDL nền địa lý?',
+    opts: [
+      'Dữ liệu nền làm cơ sở xây dựng dữ liệu khác; CSDL địa lý là tập hợp có tổ chức; CSDL nền nằm trong GDB, chia Feature Dataset',
+      'CSDL nền lưu rời từng file Word/Excel, không nằm trong GDB',
+      'Dữ liệu nền chỉ dùng để in giấy, không làm cơ sở cho dữ liệu khác',
+      'CSDL nền nằm trong F1, chia theo Feature Class rời rạc'
+    ],
+    ans: 0,
+    explain: 'Dữ liệu nền địa lý làm cơ sở xây dựng dữ liệu khác; CSDL địa lý là tập hợp có tổ chức; CSDL nền nằm trong GDB, chia theo Feature Dataset.',
+    key: 'CSDL nền → GDB → chia Feature Dataset.',
+    src: 'Slide 1–9'
+  },
+  {
+    id: 44, topic: 'bando', svg: 'tyle',
+    q: 'Nhóm tỷ lệ bản đồ địa hình LỚN gồm các tỷ lệ nào?',
+    opts: [
+      '1:500 ; 1:1.000 ; 1:2.000',
+      '1:2.000 ; 1:5.000 ; 1:10.000',
+      '1:25.000 ; 1:50.000 ; 1:100.000',
+      '1:250.000 ; 1:500.000 ; 1:1.000.000'
+    ],
+    ans: 1,
+    explain: 'Tỷ lệ lớn: 2.000, 5.000, 10.000. Trung bình: 25k, 50k, 100k. Nhỏ: 250k, 500k, 1.000.000.',
+    key: 'Lớn: 2k – 5k – 10k.',
+    src: 'Slide 1–9'
+  },
+  {
+    id: 45, topic: 'bando', svg: 'tyle',
+    q: 'Nhóm tỷ lệ bản đồ địa hình TRUNG BÌNH và NHỎ lần lượt gồm các tỷ lệ nào?',
+    opts: [
+      'Trung bình: 25k, 50k, 100k • Nhỏ: 250k, 500k, 1.000.000',
+      'Trung bình: 10k, 25k, 50k • Nhỏ: 100k, 250k, 500k',
+      'Trung bình: 5k, 10k, 25k • Nhỏ: 50k, 100k, 250k',
+      'Trung bình: 50k, 100k, 250k • Nhỏ: 500k, 1.000.000'
+    ],
+    ans: 0,
+    explain: 'Mỗi nhóm đúng 3 tỷ lệ, nhóm sau = nhóm trước × 10: Lớn (2k, 5k, 10k) → Trung bình (25k, 50k, 100k) → Nhỏ (250k, 500k, 1M).',
+    key: 'Mỗi nhóm 3 số, cụm sau = cụm trước ×10.',
+    src: 'Slide 1–9'
+  },
+  {
+    id: 46, topic: 'bando', svg: 'tyle',
+    q: 'Phạm vi phủ của bản đồ tỷ lệ 1:2.000, 1:5.000 và từ 1:10.000 trở xuống là gì?',
+    opts: [
+      '2.000 & 5.000: đô thị, khu chức năng đặc thù, khu cần quy hoạch phân khu và nông thôn; 10.000 trở xuống: phủ kín đất liền',
+      '2.000 & 5.000: phủ kín toàn bộ đất liền; 10.000 trở xuống: chỉ lập cho đô thị',
+      '2.000 & 5.000: chỉ phủ đáy biển; 10.000 trở xuống: chỉ phủ khu nông thôn',
+      'Chỉ 1:100.000 trở xuống mới phủ kín đất liền'
+    ],
+    ans: 0,
+    explain: '2.000 và 5.000 lập cho đô thị, khu chức năng đặc thù, khu cần quy hoạch phân khu và nông thôn. Từ 10.000 trở xuống phủ kín đất liền.',
+    key: '2k, 5k = đô thị / đặc thù / quy hoạch phân khu & nông thôn • ≤10k = phủ kín đất liền.',
+    src: 'Slide 1–9'
+  },
+  {
+    id: 47, topic: 'bando', svg: 'tyle',
+    q: 'Tỷ lệ bản đồ dùng cho đảo, cửa sông, cảng biển và đáy biển (nội thủy, lãnh hải, vùng biển) là?',
+    opts: [
+      'Đảo, cửa sông, cảng biển: tỷ lệ lớn • Đáy biển trung bình: nội thủy, lãnh hải • Đáy biển nhỏ: vùng biển',
+      'Đảo, cửa sông, cảng biển: tỷ lệ nhỏ • Đáy biển lớn: vùng biển',
+      'Cả đảo, cảng biển và vùng biển đều dùng tỷ lệ trung bình',
+      'Đáy biển nhỏ phủ nội thủy; đáy biển trung bình phủ vùng biển'
+    ],
+    ans: 0,
+    explain: 'Đảo, cửa sông, cảng biển dùng tỷ lệ lớn. Đáy biển tỷ lệ trung bình phủ nội thủy, lãnh hải; tỷ lệ nhỏ phủ vùng biển.',
+    key: 'Đảo/cửa sông/cảng = lớn • Đáy biển: TB = nội thủy/lãnh hải, Nhỏ = vùng biển.',
+    src: 'Slide 1–9'
+  },
+  {
+    id: 48, topic: 'bando', svg: 'tyle',
+    q: 'Thẩm quyền thành lập bản đồ địa hình giữa UBND tỉnh và Bộ TN&MT được phân chia thế nào?',
+    opts: [
+      'Bộ TN&MT làm 2.000, 5.000; UBND tỉnh làm 10.000 trở xuống',
+      'UBND tỉnh làm 2.000, 5.000; Bộ TN&MT làm 10.000 trở xuống',
+      'UBND tỉnh làm từ 2.000 đến 25.000; Bộ TN&MT làm từ 50.000 trở xuống',
+      'Bộ Xây dựng làm 2.000, 5.000; Bộ TN&MT làm 10.000 trở xuống'
+    ],
+    ans: 1,
+    explain: 'UBND tỉnh lập bản đồ 1:2.000, 1:5.000. Bộ TN&MT lập từ 1:10.000 trở xuống.',
+    key: 'UBND tỉnh = 2k, 5k • Bộ TN&MT = ≤ 10k.',
+    src: 'Slide 1–9'
+  },
+  {
+    id: 49, topic: 'bando', svg: null,
+    q: 'Bản đồ hiện trạng gồm thành phần gì và phục vụ những mục đích nào?',
+    opts: [
+      'Địa chính + yếu tố địa hình; phục vụ quy hoạch, quản lý đất đai, dự án (chấp thuận chủ trương đầu tư)',
+      'Chỉ gồm yếu tố địa hình; phục vụ xây dựng lưới tọa độ quốc gia',
+      'Chỉ gồm ranh giới thửa đất; phục vụ cấp sổ đỏ cá nhân',
+      'Bản đồ khái quát + chuyên đề; phục vụ vẽ đáy biển'
+    ],
+    ans: 0,
+    explain: 'Bản đồ hiện trạng = Địa chính + yếu tố địa hình, phục vụ quy hoạch, quản lý đất đai, dự án (chấp thuận chủ trương đầu tư).',
+    key: 'Hiện trạng = Địa chính + Địa hình → quy hoạch, quản lý đất, dự án.',
+    src: 'Slide 10–11'
+  },
+  {
+    id: 50, topic: 'bando', svg: null,
+    q: 'Trên bản đồ hiện trạng, yếu tố Địa chính và yếu tố Địa hình tuân theo cặp thông tư nào?',
+    opts: [
+      'Địa chính: TT 68/2015 • Địa hình: TT 26/2024',
+      'Địa chính: TT 26/2024 • Địa hình: Điều 30 TT 68/2015',
+      'Địa chính: TT 03/2023 • Địa hình: TT 11/2021',
+      'Địa chính: TT 24/2018 • Địa hình: TT 19/2024'
+    ],
+    ans: 1,
+    explain: 'Địa chính theo TT 26/2024; Địa hình theo Điều 30 TT 68/2015 (cặp hay bị đảo bẫy nhất!).',
+    key: 'Địa chính = TT 26 • Địa hình = TT 68.',
+    src: 'Slide 10–11'
+  },
+  {
+    id: 51, topic: 'bando', svg: null,
+    q: 'Lời thầy lưu ý điều gì về file và thửa đất trên Bản đồ hiện trạng?',
+    opts: [
+      'Tách riêng 2 file địa chính và địa hình; thửa đất trùng hoàn toàn với bản đồ địa chính',
+      'Gộp vào một file; thửa đất trên bản đồ hiện trạng KHÔNG phải thửa trên bản đồ địa chính',
+      'Không cần vẽ ranh thửa đất trên bản đồ hiện trạng',
+      'Phải xuất sang phần mềm F1 để gộp file'
+    ],
+    ans: 1,
+    explain: 'Lời thầy: bản đồ hiện trạng gộp chung một file; thửa đất ở đây không phải thửa trên bản đồ địa chính.',
+    key: '1 file gộp • Thửa hiện trạng ≠ thửa địa chính.',
+    src: 'Lời thầy (Slide 10–11)'
+  },
+  {
+    id: 52, topic: 'bando', svg: null,
+    q: 'Trong đồ án / khảo sát xã, tỷ lệ 1:5.000 và 1:2.000 được dùng cho mục đích gì?',
+    opts: [
+      '1:5.000: quy hoạch chung toàn xã • 1:2.000: phân khu trung tâm xã',
+      '1:2.000: quy hoạch chung toàn xã • 1:5.000: phân khu trung tâm xã',
+      '1:5.000: đo chi tiết hộ dân • 1:2.000: phủ kín cả tỉnh',
+      'Cả hai đều chỉ dùng cho đáy biển'
+    ],
+    ans: 0,
+    explain: '1:5.000 dùng cho quy hoạch chung toàn xã; 1:2.000 dùng cho phân khu trung tâm xã.',
+    key: 'Toàn xã = 5.000 • Trung tâm xã = 2.000.',
+    src: 'Slide 28–34, buổi 2'
+  },
+  {
+    id: 53, topic: 'bando', svg: null,
+    q: 'Để lập dự toán khảo sát cần những thông số đầu vào nào, tuyến thủy chuẩn đi theo đâu và dùng phần mềm gì?',
+    opts: [
+      'Số điểm, km thủy chuẩn, diện tích ; thủy chuẩn đi theo đường giao thông ; phần mềm F1',
+      'Chỉ cần diện tích ; thủy chuẩn đi cắt thẳng qua ruộng ; phần mềm GDB',
+      'Số tam giác, số cạnh ; thủy chuẩn đi theo đường treo ; phần mềm AutoCAD',
+      'Số nhân sự, số máy GNSS ; thủy chuẩn đi dọc bờ biển ; phần mềm Excel'
+    ],
+    ans: 0,
+    explain: 'Dự toán cần: số điểm, km thủy chuẩn, diện tích. Thủy chuẩn đi theo đường giao thông. Dùng phần mềm F1. (Cách tính dự toán chưa dạy trong 2 buổi này).',
+    key: 'Dự toán = Số điểm + km thủy chuẩn (theo đường GT) + Diện tích → F1.',
+    src: 'Slide 28–34, buổi 2'
+  },
+  {
+    id: 54, topic: 'bando', svg: null,
+    q: 'Nội dung của QĐ 83/2000, QCVN 04:2009 và QCVN 11:2008 lần lượt là gì?',
+    opts: [
+      'VN-2000 ; Lưới tọa độ ; Lưới độ cao',
+      'HN-72 ; Lưới độ cao ; Lưới tọa độ',
+      'VN-2000 ; Lưới độ cao ; Lưới tọa độ',
+      'Lập dự toán ; Kiểm tra nghiệm thu ; Quy chuẩn 2k–5k'
+    ],
+    ans: 0,
+    explain: 'QĐ 83/2000: VN-2000 • QCVN 04:2009: lưới tọa độ • QCVN 11:2008: lưới độ cao.',
+    key: '83/2000 = VN-2000 • 04 = tọa độ • 11 = độ cao.',
+    src: 'Slide 28–34'
+  },
+  {
+    id: 55, topic: 'bando', svg: null,
+    q: 'Cặp tiêu chuẩn 96 TCN 43-90 và 96 TCN 42-90 quy định về công tác gì?',
+    opts: [
+      '43-90: trong nhà • 42-90: ngoài trời',
+      '43-90: ngoài trời • 42-90: trong nhà',
+      '43-90: lưới tọa độ • 42-90: lưới độ cao',
+      '43-90: lập dự toán • 42-90: kiểm tra nghiệm thu'
+    ],
+    ans: 1,
+    explain: '96 TCN 43-90: ngoài trời; 96 TCN 42-90: trong nhà.',
+    key: 'Số lớn (43) ra ngoài trời • Số nhỏ (42) ở trong nhà.',
+    src: 'Slide 28–34'
+  },
+  {
+    id: 56, topic: 'bando', svg: null,
+    q: 'Cặp văn bản nào đúng với chức năng: Quy chuẩn bản đồ 1:2.000–1:5.000 | Lập dự toán | Kiểm tra, nghiệm thu?',
+    opts: [
+      'TT 03/2023 | TT 11/2021/TT-BXD | TT 24/2018 và TT 19/2024',
+      'TT 68/2015 | TT 26/2024 | TT 03/2023',
+      'TT 11/2021/TT-BXD | TT 03/2023 | TT 68/2015',
+      'TT 24/2018 | TT 19/2024 | TT 11/2021/TT-BXD'
+    ],
+    ans: 0,
+    explain: 'TT 03/2023: quy chuẩn bản đồ 1:2.000, 1:5.000 • TT 11/2021/TT-BXD: lập dự toán • TT 24/2018 & 19/2024: kiểm tra, nghiệm thu. (Còn TT 68/2015 là đo trực tiếp địa hình 1:500–1:5.000).',
+    key: '03/2023 = QC 2k–5k • 11/2021/BXD = dự toán • 24/2018 & 19/2024 = KT-NT.',
+    src: 'Slide 28–34'
+  },
+  {
+    id: 57, topic: 'bando', svg: null,
+    q: 'Theo Slide 4 (Khoản 3, Điều 10 NĐ 27/2019), nhóm lớp "Cơ sở toán học" trên bản đồ địa hình bao gồm những nội dung nào?',
+    opts: [
+      'Lưới chiếu bản đồ, phiên hiệu mảnh, tỷ lệ, lưới tọa độ, điểm tọa độ & độ cao trong mảnh, nội dung ngoài khung mảnh',
+      'Chỉ gồm đường bình độ, điểm độ cao và thủy văn',
+      'Ranh giới thửa đất, chủ sử dụng đất và loại đất',
+      'Chỉ gồm tỷ lệ bản đồ và tên cơ quan ban hành'
+    ],
+    ans: 0,
+    explain: 'Slide 4 (Khoản 3, Điều 10 NĐ 27/2019) quy định rõ nhóm lớp cơ sở toán học gồm: lưới chiếu, phiên hiệu mảnh, tỷ lệ, lưới tọa độ, điểm tọa độ & điểm độ cao trong mảnh, và nội dung trình bày ngoài khung mảnh.',
+    key: 'Cơ sở toán học = khung, lưới chiếu, phiên hiệu, tỷ lệ, tọa độ/độ cao (NĐ 27/2019).',
+    src: 'Slide 4 (pptx gốc)'
+  },
+  {
+    id: 58, topic: 'bando', svg: 'tyle',
+    q: 'Theo Slide 9 (Điều 16 Luật Đo đạc bản đồ 2018), khi UBND cấp tỉnh lập bản đồ 1:2.000 và 1:5.000 thì phải thực hiện thủ tục nào với Bộ TN&MT?',
+    opts: [
+      'Không cần báo cáo hay gửi sản phẩm cho Bộ TN&MT',
+      'Gửi Bộ TN&MT thẩm định trước khi triển khai và gửi 1 bộ dữ liệu/bản đồ cho Bộ TN&MT',
+      'Chỉ cần xin phép UBND cấp huyện nơi đo đạc',
+      'Bàn giao toàn bộ việc đo vẽ cho Bộ TN&MT tự làm'
+    ],
+    ans: 1,
+    explain: 'Slide 9 (Điều 16 Luật 2018): UBND tỉnh phải gửi Bộ TN&MT thẩm định về sự cần thiết, phạm vi, giải pháp kỹ thuật trước khi triển khai, và gửi 1 bộ CSDL nền/bản đồ cho Bộ TN&MT.',
+    key: 'UBND tỉnh làm 2k–5k → phải gửi Bộ TN&MT thẩm định + nộp 1 bộ.',
+    src: 'Slide 9 (pptx gốc)'
+  },
+  {
+    id: 59, topic: 'tamgiac', svg: 'tamgiac',
+    q: 'Theo Slide 25, điểm khác biệt trong cách phát triển Lưới tam giác giải tích Cấp 1 và Cấp 2 là gì?',
+    opts: [
+      'Cấp 1 chêm dày khu đã có lưới tam giác nhà nước (khu nhỏ có thể dựng lưới độc lập); Cấp 2 chêm dày dựa trên tam giác nhà nước và giải tích Cấp 1',
+      'Cấp 1 luôn bắt buộc đi theo đường treo; Cấp 2 dựng độc lập không cần điểm gốc',
+      'Cả hai cấp đều chỉ dựng độc lập, không nối với lưới nhà nước',
+      'Cấp 2 phát triển trước rồi mới chêm dày Cấp 1'
+    ],
+    ans: 0,
+    explain: 'Slide 25: Giải tích Cấp 1 chêm dày vào lưới tam giác nhà nước (khu nhỏ không đủ mật độ thì có thể dựng lưới độc lập). Cấp 2 chêm dày từ lưới tam giác nhà nước và giải tích Cấp 1.',
+    key: 'GT C1: có thể dựng độc lập khi khu nhỏ • GT C2: chêm từ nhà nước + GT C1.',
+    src: 'Slide 25 (pptx gốc)'
+  },
+  {
+    id: 60, topic: 'duongchuyen', svg: 'duongchuyen',
+    q: 'Theo Slide 27, lưới khống chế đo vẽ được thành lập nhằm 2 mục đích chính nào?',
+    opts: [
+      'Làm dày điểm tọa độ cho đo vẽ trực tiếp ngoài thực địa, hoặc tăng dày điểm khống chế ảnh cho phương pháp ảnh không kết hợp đo vẽ ngoài thực địa',
+      'Thay thế hoàn toàn lưới tọa độ quốc gia Cấp 0 và Hạng I',
+      'Chỉ dùng để đo độ cao dọc các tuyến quốc lộ chính',
+      'Chỉ dùng cho bản đồ đáy biển tỷ lệ nhỏ'
+    ],
+    ans: 0,
+    explain: 'Slide 27 nêu 2 mục đích: làm dày điểm tọa độ khi đo vẽ trực tiếp ngoài thực địa, hoặc tăng dày điểm khống chế ảnh khi lập bản đồ bằng phương pháp ảnh không kết hợp đo vẽ ngoài thực địa.',
+    key: 'Lưới đo vẽ = làm dày đo trực tiếp HOẶC tăng dày khống chế ảnh không.',
+    src: 'Slide 27 (pptx gốc)'
+  }
+];
+
+const S28_34_IDS = new Set([52, 53, 54, 55, 56]);
+const CORE_IDS = new Set([1,7,11,12,14,15,16,19,20,21,26,28,32,33,34,35,36,37,38,40,41,42,43,44,45,46,47,48,49,50,51,57,58,59,60]);
+let currentTopic = 'core';
+let pool = QUESTIONS.filter(q => CORE_IDS.has(q.id));
+let idx = 0;
+let answeredMap = {}; // id -> { chosen, correct }
+let wrongIds = new Set();
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function shufflePool() {
+  pool = shuffleArr(pool).map(q => {
+    const indexed = q.opts.map((text, i) => ({ text, isAns: i === q.ans }));
+    const mixed = shuffleArr(indexed);
+    return {
+      ...q,
+      opts: mixed.map(x => x.text),
+      ans: mixed.findIndex(x => x.isAns)
+    };
+  });
+  answeredMap = {};
+  idx = 0;
+  renderQuiz();
+}
+
+function setTopic(topic, btn) {
+  currentTopic = topic;
+  document.querySelectorAll('#topicPills .pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  if (topic === 'all') pool = [...QUESTIONS];
+  else if (topic === 'core') pool = QUESTIONS.filter(q => CORE_IDS.has(q.id));
+  else if (topic === 's127') pool = QUESTIONS.filter(q => !S28_34_IDS.has(q.id));
+  else if (topic === 'wrong') pool = QUESTIONS.filter(q => wrongIds.has(q.id));
+  else pool = QUESTIONS.filter(q => q.topic === topic && !S28_34_IDS.has(q.id));
+  idx = 0;
+  renderQuiz();
+}
+
+function resetQuiz() {
+  answeredMap = {};
+  wrongIds.clear();
+  document.getElementById('wrongCount').textContent = '0';
+  idx = 0;
+  if (currentTopic === 'wrong') {
+    currentTopic = 'core';
+    pool = QUESTIONS.filter(q => CORE_IDS.has(q.id));
+    document.querySelectorAll('#topicPills .pill').forEach((p, i) => p.classList.toggle('active', i === 0));
+  } else if (currentTopic === 'core') {
+    pool = QUESTIONS.filter(q => CORE_IDS.has(q.id));
+  } else if (currentTopic === 's127') {
+    pool = QUESTIONS.filter(q => !S28_34_IDS.has(q.id));
+  } else {
+    pool = currentTopic === 'all' ? [...QUESTIONS] : QUESTIONS.filter(q => q.topic === currentTopic && !S28_34_IDS.has(q.id));
+  }
+  renderQuiz();
+}
+
+function updateStats() {
+  let right = 0, wrong = 0;
+  Object.values(answeredMap).forEach(r => r.correct ? right++ : wrong++);
+  document.getElementById('qRight').textContent = right;
+  document.getElementById('qWrong').textContent = wrong;
+  document.getElementById('wrongCount').textContent = wrongIds.size;
+  const total = pool.length;
+  document.getElementById('qPos').textContent = total ? `${idx + 1}/${total}` : '0/0';
+  const pct = total ? ((idx + 1) / total) * 100 : 0;
+  document.getElementById('qProgress').style.width = pct + '%';
+}
+
+function renderQuiz() {
+  updateStats();
+  const box = document.getElementById('quizContainer');
+  if (!pool.length) {
+    box.innerHTML = `<p style="color:var(--green);font-weight:700;">Chưa có câu sai nào! Chọn mục khác để làm tiếp.</p>`;
+    return;
+  }
+  const q = pool[idx];
+  const prev = answeredMap[q.id];
+  const letters = ['A', 'B', 'C', 'D'];
+  let html = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="badge b-slide">${q.src}</span>
+      <span style="font-size:0.82rem;color:var(--muted);">Câu #${q.id}</span>
+    </div>
+    ${q.svg ? `<div class="svg-box" style="margin:10px 0;">${SVGS[q.svg]}</div>` : ''}
+    <div class="quiz-q">${q.q}</div>
+    <div class="options">
+      ${q.opts.map((opt, i) => {
+        let cls = 'opt-btn';
+        if (prev) {
+          if (i === q.ans) cls += ' correct';
+          else if (i === prev.chosen && !prev.correct) cls += ' wrong';
+        }
+        return `<button class="${cls}" ${prev ? 'disabled' : ''} onclick="pick(${i})">
+          <span class="opt-letter">${letters[i]}.</span>
+          <span>${opt}</span>
+        </button>`;
+      }).join('')}
+    </div>
+    <div class="explain-box ${prev ? 'show' : ''}">
+      <div style="margin-bottom:6px;font-weight:700;color:${prev && prev.correct ? 'var(--green)' : 'var(--amber)'}">
+        ${prev ? (prev.correct ? '✓ Chính xác!' : '✗ Chưa đúng — xem phân tích nhiễu bên dưới:') : ''}
+      </div>
+      <p style="margin-bottom:8px;">${q.explain}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span class="badge b-tip">KEY: ${q.key}</span>
+        <span class="badge b-slide">NGUỒN: ${q.src}</span>
+      </div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn" onclick="step(-1)" ${idx === 0 ? 'disabled' : ''}>← Câu trước</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn primary" onclick="step(1)" ${idx === pool.length - 1 ? 'disabled' : ''}>Câu tiếp →</button>
+      </div>
+    </div>
+  `;
+  box.innerHTML = html;
+}
+
+let autoNext = true;
+let autoTimer = null;
+
+function toggleAutoNext() {
+  autoNext = !autoNext;
+  document.getElementById('autoNextBtn').textContent = 'Tự nhảy khi đúng: ' + (autoNext ? 'BẬT' : 'TẮT');
+}
+
+function pick(choice) {
+  const q = pool[idx];
+  if (answeredMap[q.id]) return;
+  const ok = choice === q.ans;
+  answeredMap[q.id] = { chosen: choice, correct: ok };
+  if (!ok) wrongIds.add(q.id);
+  else wrongIds.delete(q.id);
+  renderQuiz();
+  if (ok && autoNext && idx < pool.length - 1) {
+    clearTimeout(autoTimer);
+    autoTimer = setTimeout(() => { step(1); }, 850);
+  }
+}
+
+function step(delta) {
+  clearTimeout(autoTimer);
+  const next = idx + delta;
+  if (next >= 0 && next < pool.length) {
+    idx = next;
+    renderQuiz();
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('tab-quiz').classList.contains('active')) return;
+  const k = e.key.toLowerCase();
+  const map = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+  if (k in map) { pick(map[k]); }
+  else if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    step(1);
+  } else if (e.key === 'ArrowLeft') {
+    step(-1);
+  }
+});
+
+renderQuiz();
+</script>
+</body>
+</html>
